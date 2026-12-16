@@ -1,1 +1,780 @@
-<p>test</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olympia and Lacey guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--black:#050b0f; --ink:#1d1d1f; --gray:#6e6e73; --soft:#f5f5f7; --white:#ffffff;
+--teal:#4fd1c5; --buoy:#ff5a36; --line:#d2d2d7;
+--display:"Outfit","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+--body:"Figtree","SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px;background:var(--black)}
+body{margin:0;background:var(--soft);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.pin:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:30;height:60px;background:rgba(5,11,15,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7}
+.nav .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:500 17px var(--display);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{padding:8px 10px;font-size:16px;font-weight:500;text-decoration:none;color:#d2d2d7;border-radius:980px}
+.nav-links a,.listbtn{white-space:nowrap}.nav-links a:hover{color:#fff}.nav-links a.sitebtn{background:#fff;color:#050b0f;font-weight:600;margin:0 6px}.nav-links a.sitebtn:hover{background:#e8e8ed;color:#050b0f}
+@media (max-width:1180px){.nav-links a{font-size:14.5px;padding:8px 7px}}@media (max-width:1300px){.nav-links a:not(.sitebtn){font-size:14.5px;padding:8px 6px}}
+.listbtn{border:0;background:#f5f5f7;color:#050b0f;font:500 13px var(--body);padding:6px 14px;border-radius:980px;cursor:pointer;margin-left:6px}
+.listbtn b{background:var(--buoy);color:#fff;border-radius:980px;padding:0 7px;margin-left:6px;font-weight:600}
+@media (max-width:640px){.nav-links a{display:none}.nav-links a.sitebtn{display:inline-block;font-size:13px;padding:7px 10px;margin:0 2px}.brand{font-size:15px}}
+</style>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top">OLYMPIA · LACEY</a>
+<nav class="nav-links" aria-label="Sections">
+<a href="#trails">Trails</a>
+<a href="#groceries">Groceries</a>
+<a href="#commute">Commute</a>
+<a href="#shopping">Shopping</a>
+<a href="#eat">Downtown</a>
+<a href="#localparks">Local parks</a>
+<a href="#nearby">National parks</a>
+<a href="#explore">More</a>
+<a class="sitebtn" href="https://mattmatayoshi.com" target="_blank" rel="noopener">Matt's site</a>
+<button class="listbtn" id="openList" type="button" aria-haspopup="dialog">My list<b id="listCount">0</b></button>
+</nav>
+</div>
+</header>
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:linear-gradient(180deg,#02060b 0%,#06182a 50%,#0b3a52 100%);min-height:760px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,15,.78) 0%,rgba(5,11,15,.5) 50%,rgba(5,11,15,.65) 100%)}
+.hero .txt{position:relative;z-index:2;padding:84px 22px 0}
+.hero .kicker{font:500 15px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 18px}
+.hero h1{font-weight:200;font-size:clamp(40px,7.4vw,98px);line-height:1.02;letter-spacing:-.035em;max-width:15ch;margin:0 auto}
+.hero h1 em{font-style:normal;font-weight:600;color:#fff}
+.hero p.lead{font:300 clamp(19px,2.4vw,26px)/1.35 var(--display);color:#c9d6de;max-width:34ch;margin:22px auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:12px 26px;border-radius:980px;font:500 17px var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.pill.solid{background:#fff;color:#050b0f}
+.pill.solid:hover{background:#e8e8ed}
+.pill.ghost{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
+.pill.ghost:hover{background:rgba(255,255,255,.16)}
+.bob{animation:bob 6s ease-in-out infinite;transform-origin:0 0}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1.2deg)}}
+@keyframes drift{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+.hero .by{margin-top:22px;font-size:15px}.hero .by a{color:#e8e8ed;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+</style>
+<section class="hero" id="top">
+<div class="txt">
+<p class="kicker">Olympia and Lacey guide</p>
+<h1>Walking trails <em>and maps</em> around Olympia and Lacey</h1>
+<p class="lead">Then groceries, commutes, shopping, lakes, the waterfront and where to eat.</p>
+<div class="cta"><a class="pill solid" href="#trails">See trail maps</a><a class="pill ghost" href="#groceries">Groceries and commutes</a></div>
+<p class="by">Presented by Matt Matayoshi · <a href="https://mattmatayoshi.com" target="_blank" rel="noopener">Visit mattmatayoshi.com</a></p>
+</div>
+</section>
+<style>
+.band{background:var(--black);color:#fff;padding:64px 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.facts b{display:block;font:200 clamp(44px,6vw,80px)/1 var(--display);letter-spacing:-.03em}
+.facts b span{font-size:.38em;font-weight:300;color:var(--teal);margin-left:4px}
+.facts p{margin:8px 0 4px;color:#a1a1a6;font-size:15px}
+.facts a{font-size:13px;color:#7fd8ff}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="band" aria-label="By the numbers">
+<div class="wrap facts">
+<div><b>0.9<span>mi</span></b><p>Percival Landing boardwalk</p><a href="https://marinas.com/view/marina/rnc1pl6_Percival_Landing_Olympia_WA_United_States" target="_blank" rel="noopener">Source</a></div>
+<div><b>4<span>mi</span></b><p>Trails at Nisqually refuge</p><a href="https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails" target="_blank" rel="noopener">Source</a></div>
+<div><b>60<span>mi</span></b><p>Thurston Bountiful Byway</p><a href="https://experienceolympia.com/our-communities/lacey" target="_blank" rel="noopener">Source</a></div>
+<div><b>314<span>acres</span></b><p>Squaxin Park on Ellis Cove</p><a href="https://www.experienceolympia.com/our-communities/olympia/" target="_blank" rel="noopener">Source</a></div>
+</div>
+</section>
+<style>
+.ph{position:relative}
+.stat{position:absolute;left:18px;bottom:14px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.stat b{display:block;font:200 46px/1 var(--display);letter-spacing:-.03em}
+.stat span{font-size:14px;color:#f0f0f5}
+.trailnet{background:#0b161c;border-radius:28px;padding:12px;margin-bottom:8px;color:#fff;display:grid;grid-template-columns:1.35fr .65fr;gap:12px;align-items:center}
+.trailnet svg{width:100%;height:auto;display:block}
+.wl{fill:#6e8c99;font:600 11px var(--body);letter-spacing:.16em}.pl{fill:#f5f5f7;font:500 12.5px var(--body);paint-order:stroke;stroke:#16262d;stroke-width:3px}
+.tt{fill:#e8e8ed;font:500 14px var(--body)}
+.legend{padding:14px 18px;display:grid;gap:12px;font-size:14.5px;color:#a1a1a6}
+.legend b{color:#fff;display:block;font:500 17px var(--display)}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.legend small{display:block;color:#6e8590;font-size:12.5px}
+.sub2{font:300 clamp(24px,3vw,32px) var(--display);margin:40px 0 14px;letter-spacing:-.01em}
+.sub2 b{font-weight:600}
+.maplinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.maplinks a{background:#fff;border-radius:18px;padding:16px 18px;text-decoration:none;display:grid;gap:4px;transition:transform .25s,box-shadow .25s;color:var(--ink)}
+.maplinks a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.maplinks b{font:600 17px var(--display)}
+.maplinks span{font-size:14px;color:var(--gray)}
+.maplinks em{font-style:normal;font-size:13px;color:#0066cc}
+.st{background:var(--soft);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.soft .st{background:#fff}
+.st .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.st h3{font-weight:600;font-size:21px;letter-spacing:-.01em}
+.st .tag{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 10px;border-radius:980px;white-space:nowrap}
+.st p{margin:0;color:#424245;font-size:15.5px}
+.st p.ad{color:var(--gray);font-size:14.5px}
+.st .actions{padding-top:10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.dk .chip{background:#151d22;color:#e8e8ed;border-color:#2a343a}
+.dk .chip:hover{border-color:#6e8590}
+.dk .chip[aria-pressed="true"]{background:#fff;color:#050b0f;border-color:#fff}
+.dk .sub{color:#a1a1a6}
+@media (max-width:860px){.trailnet{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="trails">
+<div class="wrap">
+<h2 class="big">Walking trails <b>and maps.</b></h2>
+<p class="sub">From Evergreen and west Olympia to downtown, Lacey and Tumwater. Open an official map before you go.</p>
+<div class="trailnet"><svg viewBox="0 0 760 600" role="img" aria-label="Approximate map of walking trails in Olympia, Lacey and the Evergreen State College area"><defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26403e"/><stop offset="1" stop-color="#1a2b2f"/></linearGradient><linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14566b"/><stop offset="1" stop-color="#0c3a4d"/></linearGradient><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-opacity=".035"/></pattern></defs><rect width="760" height="600" rx="20" fill="url(#land)"/><rect width="760" height="600" rx="20" fill="url(#grid)"/><ellipse cx="203" cy="296" rx="42" ry="34" transform="rotate(0 203 296)" fill="#2f6b4a" opacity=".55"/><ellipse cx="410" cy="301" rx="16" ry="22" transform="rotate(-20 410 301)" fill="#2f6b4a" opacity=".55"/><ellipse cx="436" cy="43" rx="30" ry="20" transform="rotate(20 436 43)" fill="#2f6b4a" opacity=".55"/><ellipse cx="225" cy="371" rx="12" ry="9" transform="rotate(0 225 371)" fill="#2f6b4a" opacity=".55"/><ellipse cx="694" cy="441" rx="26" ry="16" transform="rotate(0 694 441)" fill="#2f6b4a" opacity=".55"/><ellipse cx="439" cy="422" rx="14" ry="10" transform="rotate(0 439 422)" fill="#2f6b4a" opacity=".55"/><path d="M239 -21 L248 129 L267 214 L293 279 L307 330 L321 360 L341 381 L363 399 L380 409 L397 399 L401 377 L414 351 L415 317 L403 279 L394 214 L386 171 L376 86 L376 -21Z" fill="url(#tw)" stroke="#2aa3bd" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="M0 -21 L141 -21 L145 86 L155 171 L153 236 L141 300 L146 364 L135 416 L0 416Z" fill="url(#tw)" stroke="#2aa3bd" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><path d="M357 429 L372 414 L388 418 L394 450 L383 476 L363 467Z" fill="url(#tw)" stroke="#2aa3bd" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/><text class="wl" x="28" y="64">ELD INLET</text><text class="wl" x="245" y="64">BUDD INLET</text><text class="wl" x="394" y="495">CAPITOL LAKE</text><path d="M422 43 L456 129 L479 214 L529 343 L563 441 L602 536 L619 600" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M422 43 L456 129 L479 214 L529 343 L563 441 L602 536 L619 600" fill="none" stroke="#4fd1c5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M439 422 L501 433 L563 441 L633 439 L694 440" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M439 422 L501 433 L563 441 L633 439 L694 440" fill="none" stroke="#ff5a36" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M267 296 L177 296 L177 414" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M267 296 L177 296 L177 414" fill="none" stroke="#ffd27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><path d="M153 234 L169 266 L177 296" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M153 234 L169 266 L177 296" fill="none" stroke="#7bd88f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M213 358 L238 358 L238 384 L213 384 L213 358" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M213 358 L238 358 L238 384 L213 384 L213 358" fill="none" stroke="#c9a8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M379 388 L382 399" fill="none" stroke="#06151a" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M379 388 L382 399" fill="none" stroke="#4fd1c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M357 429 L372 414 L388 418 L394 450 L383 476 L363 467 L357 429" fill="none" stroke="#7fd8ff" stroke-width="5" stroke-linejoin="round" stroke-dasharray="1 0"/><circle cx="177" cy="296" r="8" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="163" y="284" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Evergreen State College</text><circle cx="153" cy="234" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="141" y="226" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Geoduck Beach</text><circle cx="177" cy="414" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="167" y="418" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Hwy 101</text><circle cx="267" cy="296" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="277" y="286" text-anchor="start" paint-order="stroke" stroke="#16262d" stroke-width="4">Cooper Point Rd</text><circle cx="225" cy="371" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="225" y="395" text-anchor="middle" paint-order="stroke" stroke="#16262d" stroke-width="4">Grass Lake</text><circle cx="379" cy="388" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="367" y="380" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Percival Landing</text><circle cx="439" cy="422" r="8" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="427" y="418" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Karen Fraser start</text><circle cx="563" cy="441" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="553" y="429" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Trail junction</text><circle cx="694" cy="440" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="684" y="462" text-anchor="end" paint-order="stroke" stroke="#16262d" stroke-width="4">Woodland Creek Park</text><circle cx="422" cy="43" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="436" y="47" text-anchor="start" paint-order="stroke" stroke="#16262d" stroke-width="4">Woodard Bay</text><circle cx="410" cy="301" r="6" fill="#fff" stroke="#16262d" stroke-width="3"/><text class="pl" x="424" y="307" text-anchor="start" paint-order="stroke" stroke="#16262d" stroke-width="4">Squaxin Park</text><g transform="translate(690 40)"><circle r="18" fill="#0c1a1f" opacity=".7"/><path d="M0 -12L6 6L0 2L-6 6Z" fill="#fff"/><text class="wl" y="-20" text-anchor="middle" style="font-size:11px">N</text></g><g transform="translate(610 566)"><path d="M0 0H59M0 -5V5M59 -5V5" stroke="#cfe3e8" stroke-width="2" fill="none"/><text class="wl" x="68" y="4" style="font-size:11px">1 mile</text></g><text class="wl" x="20" y="582" style="font-size:11px">Approximate routes drawn from real coordinates. Use the official maps for navigation.</text></svg><div class="legend"><a class="pill solid" style="display:block;text-align:center;color:#000" href="https://www.google.com/maps/search/?api=1&query=walking+trails+near+Olympia+WA" target="_blank" rel="noopener">Open trails in Google Maps</a><div><b><i style="background:#4fd1c5"></i>Chehalis Western Trail</b>About 22 miles, Woodard Bay to the Yelm-Rainier-Tenino Trail<small><a href="https://thurstoncountywa.gov/trails" target="_blank" rel="noopener" style="color:#7fd8ff">Thurston County</a></small></div><div><b><i style="background:#ff5a36"></i>Karen Fraser Woodland</b>About 5 miles, Olympia to Lacey<small><a href="https://www.traillink.com/trail/woodland-trail/" target="_blank" rel="noopener" style="color:#7fd8ff">TrailLink</a></small></div><div><b><i style="background:#7fd8ff"></i>Capitol Lake loop</b>1.6-mile loop, north basin<small><a href="https://des.wa.gov/parks-and-attractions/capitol-lake-trails" target="_blank" rel="noopener" style="color:#7fd8ff">State DES</a></small></div><div><b><i style="background:#4fd1c5"></i>Percival Landing</b>0.9-mile boardwalk<small><a href="https://www.experienceolympia.com/directory/percival-landing" target="_blank" rel="noopener" style="color:#7fd8ff">Experience Olympia</a></small></div><div><b><i style="background:#c9a8ff"></i>Grass Lake Nature Park</b>Paved loop, boardwalk, forest trail<small><a href="https://www.wta.org/go-outside/go-hiking/hikes/grass-lake-nature-park" target="_blank" rel="noopener" style="color:#7fd8ff">WTA</a></small></div><div><b><i style="background:#ffd27a"></i>Evergreen Parkway path</b>2 mi south to Hwy 101, 1.5 mi east to Cooper Point Rd<small><a href="https://greatruns.com/evergreen-state-college-area-roads/" target="_blank" rel="noopener" style="color:#7fd8ff">Great Runs</a></small></div><div><b><i style="background:#7bd88f"></i>Evergreen Geoduck Beach</b>1.6 miles round trip to Eld Inlet<small><a href="https://www.experienceolympia.com/blog/summer-hiking-in-olympia-through-a-coastal-forest-on-the-evergreen-geoduck-trail/" target="_blank" rel="noopener" style="color:#7fd8ff">Experience Olympia</a></small></div></div></div>
+<h3 class="sub2">Downtown, Lacey and <b>Tumwater.</b></h3>
+<div class="grid" id="trailGrid"></div>
+<h3 class="sub2">West Olympia and <b>Evergreen.</b></h3>
+<div class="grid" id="westGrid"></div>
+<h3 class="sub2">Official <b>maps.</b></h3>
+<div class="maplinks" id="mapLinks"></div>
+</div>
+</section>
+<section class="sec" id="groceries" style="background:#fff">
+<div class="wrap">
+<h2 class="big">Grocery <b>shopping.</b></h2>
+<p class="sub">Costco in Lacey and Tumwater, WinCo and the everyday stores, sorted by area and type.</p>
+<div class="controls"><div class="row" id="gAreaRow"></div><div class="row" id="gTypeRow"></div></div>
+<div class="sgrid" id="grocGrid"></div>
+</div>
+</section>
+<section class="sec dk" id="commute" style="background:var(--black);color:#fff">
+<div class="wrap">
+<h2 class="big" style="color:#fff">Commuting from <b>Olympia.</b></h2>
+<p class="sub">Typical drive times in normal traffic. Rush hour on I-5 adds a lot, so test your own commute.</p>
+<div class="controls"><div class="row" id="cmRow"></div></div>
+<div class="cmgrid"><div class="cmpanel" id="cmPanel"></div><div class="cmbars" id="cmBars"></div></div>
+<div class="peakrow">
+<div class="peakcard"><b>I-5 at rush hour</b><p>WSDOT measured the 28-mile Tacoma to Olympia trip at about 50 minutes on average in the evening peak, against about 28 minutes at the posted speed. Olympia to Tacoma in the morning peak averaged about 33 minutes.</p><a href="https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm" target="_blank" rel="noopener">WSDOT commute times</a></div>
+<div class="peakcard"><b>Train from Lacey</b><p>The Olympia-Lacey Amtrak station connects the area with Seattle, Portland and Vancouver, WA on the Cascades route, with service roughly every four hours.</p><a href="https://www.amtrak.com/stations/OLW" target="_blank" rel="noopener">Amtrak station page</a> · <a href="https://www.rome2rio.com/s/Olympia/Portland" target="_blank" rel="noopener">Rome2rio schedule estimates</a></div>
+</div>
+</div>
+</section>
+<section class="sec soft" id="shopping">
+<div class="wrap">
+<h2 class="big">Shopping <b>retailers.</b></h2>
+<p class="sub">Malls, big-box stores, downtown boutiques, books and local makers.</p>
+<div class="controls"><div class="row" id="sAreaRow"></div><div class="row" id="sTypeRow"></div></div>
+<div class="sgrid" id="shopGrid"></div>
+<p style="text-align:center;margin-top:20px"><a href="https://www.experienceolympia.com/things-to-do/shopping/" target="_blank" rel="noopener" style="color:#0066cc">Full shopping directory on Experience Olympia</a></p>
+</div>
+</section>
+<style>
+.moreeat{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.moreeat a{background:var(--soft);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink);display:grid;gap:3px}
+.moreeat a:hover{background:#e8e8ed}
+.moreeat b{font:600 17px var(--display)}
+.moreeat span{font-size:14.5px;color:var(--gray)}
+</style>
+<section class="sec" id="eat" style="background:#fff">
+<div class="wrap">
+<h2 class="big">Downtown <b>Olympia.</b></h2>
+<p class="sub">The boardwalk, Tugboat Annie's, Hearthfire Grill and the Olympia Oyster House.</p>
+<div class="grid" id="eatGrid"></div>
+<h3 class="sub2">More on the <b>waterfront.</b></h3>
+<div class="moreeat" id="moreEat"></div>
+</div>
+</section>
+<section class="sec" id="localparks" style="background:#f5f5f7">
+<div class="wrap">
+<h2 class="big">Local <b>parks.</b></h2>
+<p class="sub">City and county parks in Olympia, Lacey and Tumwater, all within a short drive.</p>
+<div class="grid" id="localGrid"></div>
+</div>
+</section>
+<section class="sec dk" id="nearby" style="background:#07161c;color:#fff">
+<div class="wrap">
+<h2 class="big" style="color:#fff">National <b>parks.</b></h2>
+<p class="sub">Two national parks within a day trip of Olympia, with drive times from town.</p>
+<div class="grid" id="natGrid"></div>
+<h3 class="sub2" style="color:#fff">Lakes <b>and marinas.</b></h3>
+<div class="grid" id="nearGrid"></div>
+</div>
+</section>
+<style>
+.cmgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.cmpanel,.cmbars,.peakcard{background:#151d22;border-radius:28px;padding:28px}
+.nums{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:16px}
+.nums b{display:block;font:200 clamp(44px,6vw,76px)/1 var(--display);letter-spacing:-.03em}
+.nums span{color:#a1a1a6;font-size:14px}
+.cmpanel h3{font-weight:600;font-size:24px;margin-bottom:14px}
+.cmpanel ul{margin:0 0 14px;padding-left:18px;color:#c7c7cc;display:grid;gap:6px}
+.cmpanel a,.peakcard a{color:#7fd8ff;font-size:14px}
+.bar{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;margin:14px 0;font-size:15px;color:#a1a1a6}
+.bar i{display:block;height:12px;border-radius:6px;background:#2a343a}
+.bar u{display:block;height:100%;border-radius:6px;background:#4fd1c5}
+.bar.on{color:#fff}
+.bar.on u{background:#ff5a36}
+.cmbars h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#7e929c;font-family:var(--body);font-weight:600;margin-bottom:6px}
+.peakrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.peakcard b{display:block;font:500 22px var(--display);margin-bottom:8px}
+.peakcard p{margin:0 0 12px;color:#c7c7cc;font-size:15.5px}
+@media (max-width:860px){.cmgrid{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 56px}}
+</style>
+<style>
+.sec{padding:72px 0}
+.sec h2.big{font-weight:300;font-size:clamp(34px,5vw,60px);letter-spacing:-.025em;text-align:center}
+.sec h2.big b{font-weight:600}
+.sec .sub{text-align:center;color:var(--gray);font:300 21px/1.35 var(--display);margin:12px auto 32px;max-width:40ch}
+.controls{display:grid;gap:12px;justify-items:center;margin-bottom:26px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);font:500 15px var(--body);padding:8px 16px;border-radius:980px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip:hover{border-color:#a1a1a6}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{width:min(520px,100%);border:1px solid var(--line);background:#fff;color:var(--ink);font:400 17px var(--body);padding:12px 20px;border-radius:980px}
+.count{text-align:center;color:var(--gray);font-size:15px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.ph{aspect-ratio:16/9;overflow:hidden;background:#000}
+.ph svg{width:100%;height:100%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph svg{transform:scale(1.05)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;gap:10px;font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.meta .cat{color:var(--cc)}
+.card h3{font-weight:600;font-size:24px;letter-spacing:-.015em;line-height:1.1}
+.card p{margin:0;color:#424245;font-size:16px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14.5px;color:var(--gray)}
+.card li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cc);margin:0 9px 2px 0}
+.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px}
+.btn{border:0;background:var(--soft);color:var(--ink);font:500 14px var(--body);padding:8px 15px;border-radius:980px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#e8e8ed}
+.btn[aria-pressed="true"]{background:var(--buoy);color:#fff}
+.src{font-size:13px;margin-left:auto;color:var(--gray)}
+.src a{color:#0066cc}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--gray)}
+</style>
+<section class="sec" id="explore">
+<div class="wrap">
+<h2 class="big">Find your <b>place.</b></h2>
+<p class="sub">Filter by interest and city, or search by name. Every card links to where its details came from.</p>
+<div class="controls">
+<div class="row" id="catRow"></div>
+<div class="row" id="cityRow"></div>
+<input class="search" id="q" type="search" placeholder="Search kayak, market, trail, oysters" autocomplete="off" aria-label="Search places">
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+<style>
+.water{background:var(--black);color:#fff;padding:96px 0}
+.water h2.big{color:#fff}
+.water .sub{color:#a1a1a6}
+.mapgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.mapbox{background:#0b161c;border-radius:28px;padding:10px;position:relative}
+.mapbox svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}
+.pin .dot{fill:#fff;stroke:var(--buoy);stroke-width:4;transition:r .2s}
+.pin .halo{fill:var(--buoy);opacity:.28}
+.pin text{fill:#e8e8ed;font:500 15px var(--body);paint-order:stroke;stroke:#0b161c;stroke-width:4px}
+.pin[aria-pressed="true"] .dot{r:11;fill:var(--teal);stroke:#fff}
+.pin[aria-pressed="true"] .halo{opacity:.5}
+.pin:hover .dot{r:10}
+.maplabel{fill:#5a7480;font:500 13px var(--body);letter-spacing:.14em;text-transform:uppercase}
+.mapnote{position:absolute;left:24px;bottom:16px;font-size:12px;color:#6e8590}
+.detail{background:#151d22;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.detail .ph{border-radius:0}
+.detail .in{padding:22px 24px 26px;display:grid;gap:10px;align-content:start}
+.detail h3{font-weight:600;font-size:28px;letter-spacing:-.015em}
+.detail p{margin:0;color:#c7c7cc}
+.detail ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:#a1a1a6}
+.detail li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin:0 9px 2px 0}
+.detail .btn{background:#2a343a;color:#fff}
+.detail .btn:hover{background:#38444b}
+.detail a.sl{color:#7fd8ff;font-size:14px}
+.tablewrap{margin-top:20px;overflow-x:auto;border-radius:24px;background:#0b161c}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid #1c2a31;vertical-align:top;font-size:15px;color:#d2d2d7}
+th{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#7e929c}
+tr:last-child td{border-bottom:0}
+td b{color:#fff;font-weight:600}
+td a{color:#7fd8ff}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.tip{background:#151d22;border-radius:24px;padding:22px;font-size:15px;color:#a1a1a6}
+.tip b{display:block;font:500 20px var(--display);color:#fff;margin-bottom:6px}
+.tip a{color:#7fd8ff}
+@media (max-width:860px){.mapgrid{grid-template-columns:1fr}}
+</style>
+<section class="water" id="boating">
+<div class="wrap">
+<h2 class="big">The <b>waterfront.</b></h2>
+<p class="sub">Budd Inlet reaches downtown Olympia. Tap a pin to see what is there.</p>
+<div class="mapgrid">
+<div class="mapbox">
+<svg viewBox="0 0 640 580" role="group" aria-label="Map of Budd Inlet drawn from real coordinates, with tappable pins">
+<rect width="640" height="580" rx="20" fill="#16262c"/>
+<path d="M91 0L101 162L122 255L149 325L165 380L180 413L201 436L226 455L244 466L262 455L267 432L280 404L282 367L268 325L259 255L250 209L239 116L239 0Z" fill="#0f5a6e" stroke="#1c8aa3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M219 487L235 471L253 476L259 510L247 538L226 529Z" fill="#0f5a6e" stroke="#1c8aa3" stroke-width="2" stroke-linejoin="round"/>
+<text class="maplabel" x="122" y="26">Puget Sound</text>
+<text class="maplabel" x="168" y="186" transform="rotate(-84 168 186)">Budd Inlet</text>
+<text class="maplabel" x="259" y="559">Capitol Lake</text>
+<text class="maplabel" x="442" y="394">Lacey</text>
+<text class="maplabel" x="305" y="473">Olympia</text>
+<g id="pins"></g>
+</svg>
+<span class="mapnote">Drawn from real coordinates, shorelines simplified. <a href="https://www.google.com/maps/search/?api=1&query=Percival+Landing+Olympia+WA" target="_blank" rel="noopener" style="color:#7fe3d8">Open this area in Google Maps</a></span>
+</div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Access point</th><th>What you get</th><th>Where</th><th>Source</th></tr></thead>
+<tbody id="boatRows"></tbody>
+</table>
+</div>
+<div class="tips">
+<div class="tip"><b>Check the tide first</b>At zero or minus tides the foot of the Boston Harbor ramp is exposed mud. <a href="https://www.usharbors.com/harbor/washington/olympia-budd-inlet-wa/" target="_blank" rel="noopener">Tide charts for Budd Inlet</a></div>
+<div class="tip"><b>Share the inlet</b>Budd Inlet gets busy with sailboats, from small trainers to full cruisers. Paddlers should stay well clear of boat traffic.</div>
+<div class="tip"><b>Bring a Discover Pass</b>Paddlers launching at Boston Harbor report needing one, and the kayak lot holds only a handful of cars.</div>
+<div class="tip"><b>Launch somewhere else</b>Nisqually National Wildlife Refuge has no boat launch sites, and part of it is closed to all boating.</div>
+</div>
+</div>
+</section>
+<style>
+.plan{background:var(--soft)}
+.planbox{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border-radius:24px;padding:24px;display:grid;gap:16px;position:sticky;top:70px}
+.panel label{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:6px}
+.panel select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px var(--body)}
+.go{border:0;background:var(--ink);color:#fff;font:500 17px var(--body);padding:13px;border-radius:980px;cursor:pointer}
+.go:hover{background:#000}
+.timeline{display:grid;gap:16px}
+.stop{display:grid;grid-template-columns:240px 1fr;background:#fff;border-radius:24px;overflow:hidden}
+.stop .ph{aspect-ratio:auto;min-height:190px}
+.stop .in{padding:22px 24px;display:grid;gap:8px;align-content:center}
+.when{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--buoy)}
+.stop h3{font-weight:600;font-size:24px;letter-spacing:-.015em}
+.stop p{margin:0;color:#424245;font-size:16px}
+.stop .links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.stop .links a.s{font-size:13px;color:#0066cc}
+@media (max-width:860px){.planbox{grid-template-columns:1fr}.panel{position:static}.stop{grid-template-columns:1fr}}
+</style>
+<section class="sec plan" id="plan">
+<div class="wrap">
+<h2 class="big">Plan a <b>day.</b></h2>
+<p class="sub">Choose a mood and a home base. Press again for a different mix.</p>
+<div class="planbox">
+<div class="panel">
+<div><label for="vibe">Mood</label>
+<select id="vibe">
+<option value="water">On the water</option>
+<option value="family">Family day</option>
+<option value="food">Food and drink</option>
+<option value="nature">Parks and nature</option>
+</select></div>
+<div><label for="base">Home base</label>
+<select id="base">
+<option value="any">Olympia and Lacey</option>
+<option value="Olympia">Olympia</option>
+<option value="Lacey">Lacey</option>
+</select></div>
+<button class="go" id="build" type="button">Build my day</button>
+</div>
+<div class="timeline" id="timeline" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<style>
+.srcsec{background:var(--soft);padding:72px 0}
+.srcs{columns:2 340px;column-gap:32px;padding-left:18px;font-size:14.5px;color:var(--gray)}
+.srcs li{margin:0 0 6px;break-inside:avoid}
+.srcs a{color:#0066cc}
+.note{margin-top:22px;font-size:14px;color:var(--gray);max-width:70ch}
+footer{background:var(--black);color:#a1a1a6;padding:34px 0 44px;font-size:14px}
+footer .wrap{display:flex;gap:10px 28px;justify-content:space-between;flex-wrap:wrap}
+footer a{color:#7fd8ff}
+dialog{border:0;border-radius:28px;background:#fff;color:var(--ink);width:min(520px,calc(100vw - 32px));padding:0;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.dlg{padding:26px;display:grid;gap:16px}
+.dlg h2{font-weight:600;font-size:28px;letter-spacing:-.015em}
+.dlg ol{margin:0;padding-left:20px;display:grid;gap:10px}
+.dlg .rm{margin-left:8px;font-size:12px;padding:4px 10px}
+.dlg .bar{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<style>
+.homes{background:#fff}
+.hgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:8px}.hm{grid-column:span 2}
+.hm{margin:0;border-radius:24px;overflow:hidden;background:#111;aspect-ratio:4/3}
+.hm.wide{grid-column:span 6;aspect-ratio:21/9}
+.hm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hm:hover img{transform:scale(1.04)}
+.hnote{text-align:center;color:var(--gray);font-size:14px;margin:18px auto 0;max-width:60ch}
+@media (max-width:760px){.hgrid{grid-template-columns:1fr}.hm,.hm.wide{grid-column:auto;aspect-ratio:4/3}}
+</style>
+<section class="srcsec" id="sources">
+<div class="wrap">
+<h2 style="font-weight:300;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;margin-bottom:16px">Sources</h2>
+<ul class="srcs" id="srcList"></ul>
+<p class="note">Information gathered in December 2026. Hours, fees and rates change, so confirm with the business or agency before you go. Rental prices from older articles are marked as reported. Artwork on this page is illustrated, not photography, and the home images are AI-generated.</p>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div>Local guide shared by Matt Matayoshi, Keller Williams South Sound. <a href="https://mattmatayoshi.com" target="_blank" rel="noopener">mattmatayoshi.com</a> · <a href="https://www.matayoshirealestate.com" target="_blank" rel="noopener">matayoshirealestate.com</a> · (360) 523-2403</div>
+<div>Not affiliated with the businesses and agencies listed.</div>
+</div>
+</footer>
+<dialog id="listDlg" aria-labelledby="listTitle">
+<div class="dlg">
+<h2 id="listTitle">My list</h2>
+<div id="listBody"></div>
+<div class="bar">
+<button class="btn" id="copyList" type="button">Copy list</button>
+<button class="btn" id="clearList" type="button">Clear</button>
+<button class="btn" id="closeList" type="button">Close</button>
+</div>
+<span id="copyMsg" aria-live="polite" style="font-size:14px;color:var(--gray)"></span>
+</div>
+</dialog>
+<script>
+var CATS={water:"Boating and water",outdoors:"Parks and nature",food:"Food and drink",culture:"Culture and family",life:"Lifestyle"};
+var CCOL={water:"#1b8fa3",outdoors:"#3f9457",food:"#e0663a",culture:"#8566c9",life:"#c49a1c"};
+var PAL={water:["#06222e","#2fb0c0"],outdoors:["#08261b","#6ab577"],food:["#3a120a","#f09a5c"],culture:["#1d1640","#a68be6"],life:["#2c2208","#e6c35e"]};
+var CITIES=["Olympia","Lacey","Nearby"];
+/* illustrated scenes */
+var gc=0;
+function rnd(i){var x=Math.sin(i*127.1+7.3)*43758.5453;return x-Math.floor(x)}
+function wtr(y){var d="M0 "+(y+16)+"q25 -9 50 0 t50 0 50 0 50 0 50 0 50 0 50 0 50 0";return '<rect y="'+y+'" width="400" height="'+(225-y)+'" fill="#031620" opacity=".55"/><path d="'+d+'" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="'+d.replace("M0 "+(y+16),"M0 "+(y+36))+'" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>'}
+function sun(x,y,r,o){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" opacity="'+(o||.8)+'"/>'}
+function fir(x,y,s,c){return '<path d="M'+x+' '+(y-70*s)+'l'+(16*s)+' '+(34*s)+'h'+(-9*s)+'l'+(20*s)+' '+(36*s)+'h'+(-54*s)+'l'+(20*s)+' '+(-36*s)+'h'+(-9*s)+'z" fill="'+c+'"/>'}
+function sail(x,y,s){return '<path d="M'+x+' '+(y-60*s)+'v'+(56*s)+'h'+(-26*s)+'z" fill="#fff" opacity=".92"/><path d="M'+(x+4*s)+' '+(y-48*s)+'v'+(44*s)+'h'+(20*s)+'z" fill="#fff" opacity=".78"/><path d="M'+(x-30*s)+' '+y+'h'+(60*s)+'l'+(-8*s)+' '+(9*s)+'h'+(-44*s)+'z" fill="#ff5a36"/>'}
+function mtn(y,c,o){return '<path d="M0 '+y+'L50 '+(y-34)+'L90 '+(y-12)+'L150 '+(y-52)+'L215 '+(y-14)+'L280 '+(y-44)+'L340 '+(y-12)+'L400 '+(y-30)+'V'+(y+60)+'H0z" fill="'+c+'" opacity="'+o+'"/>'}
+function scene(type,cat){
+var id="g"+(gc++),p=PAL[cat]||PAL.water,s='<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="400" height="225" fill="url(#'+id+')"/>',i,x;
+switch(type){
+case"boardwalk":s+=sun(300,64,26)+mtn(130,"#000",.3)+wtr(138)+'<path d="M150 225L186 140H214L250 225z" fill="#e6cfa8" opacity=".92"/>';for(i=1;i<7;i++){var yy=140+i*i*1.7;s+='<path d="M'+(186-i*5.5)+' '+yy+'H'+(214+i*5.5)+'" stroke="#8a6b3e" stroke-width="1.5"/>'}s+='<path d="M186 140L150 225M214 140L250 225" stroke="#fff" stroke-width="3" opacity=".85"/>';for(i=0;i<5;i++){s+='<path d="M'+(181-i*8)+' '+(142+i*i*3.4)+'v-'+(10+i*3)+'M'+(219+i*8)+' '+(142+i*i*3.4)+'v-'+(10+i*3)+'" stroke="#fff" stroke-width="2.5" opacity=".8"/>'}break;
+case"marina":s+=sun(70,60,22,.7)+mtn(120,"#000",.28)+wtr(128)+'<rect x="30" y="156" width="340" height="7" rx="3" fill="#e6cfa8"/>';[80,140,200,260,320].forEach(function(m,k){s+=sail(m,152,.8+(k%2)*.2)});break;
+case"kayak":s+=sun(310,60,30)+mtn(112,"#000",.3)+wtr(118)+'<ellipse cx="200" cy="158" rx="68" ry="7" fill="#ff5a36"/><circle cx="200" cy="138" r="8" fill="#fff"/><rect x="193" y="146" width="14" height="14" rx="5" fill="#ffd27a"/><path d="M148 128L252 176" stroke="#fff" stroke-width="3"/><ellipse cx="146" cy="126" rx="6" ry="11" fill="#fff" transform="rotate(-24 146 126)"/>';break;
+case"sail":s+=sun(110,70,34,.9)+mtn(140,"#000",.28)+wtr(150)+sail(230,158,1.6);break;
+case"rowing":s+=sun(320,60,24)+wtr(110)+'<rect x="80" y="156" width="240" height="6" rx="3" fill="#fff"/><path d="M160 156L138 192M240 156L262 192" stroke="#ffd27a" stroke-width="3"/><circle cx="160" cy="142" r="7" fill="#fff"/><circle cx="200" cy="142" r="7" fill="#fff"/><circle cx="240" cy="142" r="7" fill="#fff"/>';break;
+case"forest":s+=sun(300,56,22,.6)+mtn(130,"#000",.25);for(i=0;i<12;i++)s+=fir(i*36+10,150,.9+rnd(i)*.4,"#0b3b26");s+='<path d="M170 225L196 160H212L262 225z" fill="#e6cfa8" opacity=".7"/>';for(i=0;i<9;i++)s+=fir(i*48+20,200,1.3+rnd(i+9)*.5,"#062417");break;
+case"estuary":s+=sun(90,70,26,.85)+mtn(140,"#000",.3)+wtr(150);for(i=0;i<30;i++){x=i*14;s+='<path d="M'+x+' 225q'+(rnd(i)*8-4)+' -'+(26+rnd(i+3)*30)+' '+(rnd(i+5)*10-5)+' -'+(50+rnd(i+7)*30)+'" stroke="#cfeaa8" stroke-width="2.4" fill="none" opacity=".85"/>'}s+='<path d="M240 52q8 -9 16 0q8 -9 16 0M290 34q6 -7 12 0q6 -7 12 0M200 74q5 -6 10 0q5 -6 10 0" stroke="#fff" stroke-width="2" fill="none"/>';break;
+case"lake":s+=sun(320,54,22,.7)+mtn(120,"#000",.3)+'<ellipse cx="200" cy="170" rx="190" ry="44" fill="#052a38" opacity=".9"/><path d="M80 170q40 -6 80 0t80 0 80 0" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>';for(i=0;i<8;i++){s+=fir(i*52+10,140+rnd(i)*10,.8,"#0b3b26")}s+='<rect x="170" y="164" width="70" height="5" fill="#e6cfa8"/>';break;
+case"market":s+='<rect y="150" width="400" height="75" fill="#2b140c" opacity=".6"/>';for(i=0;i<7;i++){s+='<rect x="'+(i*57+4)+'" y="58" width="57" height="30" fill="'+(i%2?"#fff":"#ff5a36")+'"/><rect x="'+(i*57+12)+'" y="88" width="41" height="64" fill="#3a2214" opacity=".85"/>';s+='<circle cx="'+(i*57+22)+'" cy="140" r="7" fill="'+["#ff5a36","#ffd27a","#8bd17c","#c1432e"][i%4]+'"/><circle cx="'+(i*57+36)+'" cy="141" r="7" fill="'+["#ffd27a","#8bd17c","#ff5a36","#8bd17c"][i%4]+'"/><circle cx="'+(i*57+29)+'" cy="132" r="7" fill="'+["#8bd17c","#ff5a36","#ffd27a","#ff5a36"][i%4]+'"/>'}break;
+case"dining":s+='<rect x="26" y="22" width="348" height="116" rx="10" fill="#0a3446" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>'+sun(300,60,20,.85)+'<path d="M26 98q30 -8 60 0t60 0 60 0 60 0 60 0 48 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>'+sail(110,110,.7)+'<rect y="160" width="400" height="65" fill="#26120b"/><ellipse cx="170" cy="190" rx="66" ry="15" fill="#fff"/><ellipse cx="170" cy="187" rx="26" ry="8" fill="#ff5a36"/><path d="M290 150h26l-5 28q-8 8 -16 0z" fill="#fff" opacity=".6"/><rect x="301" y="176" width="2" height="22" fill="#fff" opacity=".7"/>';break;
+case"coffee":s+='<ellipse cx="200" cy="184" rx="86" ry="14" fill="#fff" opacity=".9"/><path d="M148 108h104l-10 70q-42 10 -84 0z" fill="#fff"/><path d="M252 122q36 4 24 28q-8 14 -30 12" stroke="#fff" stroke-width="9" fill="none"/><path d="M176 92q-10 -14 0 -28q10 -14 0 -28M204 92q-10 -14 0 -28q10 -14 0 -28M232 92q-10 -14 0 -28q10 -14 0 -28" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>';break;
+case"capitol":s+=sun(80,60,24,.85)+'<rect y="170" width="400" height="55" fill="#031620" opacity=".6"/><rect x="90" y="120" width="220" height="52" fill="#f4efe6"/><path d="M84 122L200 84L316 122z" fill="#e6dccb"/><rect x="90" y="170" width="220" height="6" fill="#c9bfae"/><path d="M40 172l16-70 16 70zM328 172l16-60 16 60z" fill="#0b3a2a"/>';for(i=0;i<8;i++)s+='<rect x="'+(104+i*26)+'" y="126" width="8" height="42" fill="#c9bfae"/>';s+='<path d="M0 190q50 -8 100 0t100 0 100 0 100 0" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none"/>';break;
+case"museum":s+=sun(330,50,18,.6)+'<rect y="170" width="400" height="55" fill="#000" opacity=".25"/><rect x="40" y="110" width="70" height="70" rx="8" fill="#ff5a36"/><rect x="120" y="78" width="80" height="102" rx="8" fill="#ffd27a"/><rect x="210" y="124" width="60" height="56" rx="8" fill="#4fd1c5"/><circle cx="320" cy="146" r="34" fill="#fff"/><path d="M76 96l10 -20l10 20z" fill="#fff"/><path d="M150 60l8 -14l8 14z" fill="#fff"/>';break;
+case"stage":s+='<rect y="168" width="400" height="57" fill="#000" opacity=".3"/><path d="M90 168V96q110 -60 220 0V168z" fill="#2a2150"/><rect x="110" y="120" width="180" height="48" fill="#ffd27a" opacity=".85"/><path d="M0 60q100 40 200 10t200 -10" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>';for(i=0;i<16;i++){s+='<circle cx="'+(i*26+10)+'" cy="'+(60+Math.sin(i*.8)*14+(i>8?-6:0)+10)+'" r="4" fill="#ffd27a"/>'}for(i=0;i<5;i++)s+=fir(i*90+20,170,.9,"#0e0a22");break;
+case"bat":s+=sun(290,70,46,.95)+wtr(150);for(i=0;i<9;i++){x=40+i*38;var y2=50+rnd(i)*80;s+='<path d="M'+x+' '+y2+'q-9 -11 -18 0q9 -3 18 7q9 -10 18 -7q-9 -11 -18 0z" fill="#150f2e"/>'}s+=fir(60,160,1.3,"#08261b")+fir(120,170,1.1,"#08261b");break;
+case"bike":s+=sun(310,56,22,.7)+'<rect y="186" width="400" height="39" fill="#000" opacity=".3"/><g stroke="#fff" stroke-width="5" fill="none"><circle cx="140" cy="156" r="34"/><circle cx="268" cy="156" r="34"/><path d="M140 156L184 108H238L268 156M184 108L206 156H140M206 156L238 108" /><path d="M238 108l-4 -14h-18M184 108l-6 -10h-16" /></g><circle cx="206" cy="156" r="5" fill="#ff5a36"/>';break;
+case"yoga":s+=sun(200,110,78,.28)+sun(200,110,50,.35)+'<rect x="90" y="176" width="220" height="10" rx="5" fill="#fff" opacity=".8"/><circle cx="200" cy="96" r="14" fill="#fff"/><path d="M200 112q-36 8 -44 52h88q-8 -44 -44 -52z" fill="#fff"/><path d="M156 164q44 14 88 0" stroke="#fff" stroke-width="8" fill="none"/>';break;
+case"waterpark":s+='<rect y="176" width="400" height="49" fill="#1b8fa3" opacity=".7"/><path d="M60 40C180 40 80 100 200 100S110 160 150 176" stroke="#ff5a36" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M320 30C220 50 330 100 250 124S300 160 270 176" stroke="#ffd27a" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="150" cy="180" r="8" fill="#fff" opacity=".8"/><circle cx="270" cy="180" r="8" fill="#fff" opacity=".8"/>';break;
+case"byway":s+=sun(320,50,22,.8)+'<path d="M0 150q100 -50 200 -10t200 -30V225H0z" fill="#2f6b37"/><path d="M0 180q120 -40 240 -6t160 -14V225H0z" fill="#255a2f"/><path d="M160 225q20 -40 70 -52t100 -30" stroke="#e6cfa8" stroke-width="12" fill="none"/><rect x="70" y="120" width="52" height="38" fill="#c1432e"/><path d="M62 122l34 -28l34 28z" fill="#7a2a1c"/><rect x="88" y="136" width="16" height="22" fill="#f4efe6"/>';break;
+case"events":s+=wtr(160);[[100,70,26],[220,50,34],[310,84,22]].forEach(function(f,k){for(i=0;i<14;i++){var a=i/14*Math.PI*2;s+='<path d="M'+f[0]+' '+f[1]+'L'+(f[0]+Math.cos(a)*f[2]).toFixed(1)+' '+(f[1]+Math.sin(a)*f[2]).toFixed(1)+'" stroke="'+["#ffd27a","#ff5a36","#fff"][k]+'" stroke-width="3" stroke-linecap="round"/>'}});s+='<rect x="30" y="150" width="340" height="8" fill="#e6cfa8" opacity=".8"/>';break;
+default:s+=sun(280,64,26)+wtr(140);
+}
+return s+'</svg>';
+}
+var I=[
+{id:"percival",a:"boardwalk",n:"Percival Landing",c:"Olympia",k:"water",v:["water","family","food"],s:"afternoon",d:"A boardwalk along the east shore of West Bay with public moorage, steps from downtown restaurants, theaters and shops.",f:["0.9-mile boardwalk","Public boat moorage","Walk to the farmers market"],q:"Percival Landing Olympia WA",src:["Marinas.com","https://marinas.com/view/marina/rnc1pl6_Percival_Landing_Olympia_WA_United_States"]},
+{id:"swantown",a:"marina",n:"Swantown Marina",c:"Olympia",k:"water",v:["water"],s:"morning",d:"The seventh largest marina in Washington and the main launch point for Budd Inlet, about a 10-minute walk from the farmers market.",f:["650+ permanent slips, 70 guest slips","Public boat launch","1022 Marine Dr NE"],q:"Swantown Marina Olympia WA",src:["Experience Olympia","https://experienceolympia.com/directory/swantown-marina"]},
+{id:"tugboat",a:"kayak",n:"Tugboat Annie's Kayak Rentals",c:"Olympia",k:"water",v:["water","nature"],s:"morning",d:"Rent a sea kayak at West Bay Marina and paddle past the shoreline, with chances to see seals, bald eagles and herons.",f:["2100 W Bay Dr NW","(360) 943-1850","Paddle south for a view of downtown"],q:"Tugboat Annies Kayak Rentals 2100 W Bay Dr NW Olympia",src:["Experience Olympia","https://www.experienceolympia.com/blog/sea-kayaking-in-olympia-out-of-tugboat-annies-at-west-bay-marina"]},
+{id:"rowing",a:"rowing",n:"Olympia Area Rowing",c:"Olympia",k:"water",v:["water"],s:"morning",d:"A rowing club on Budd Inlet with Priest Point Park, marinas, restaurants and a golf course along its shoreline.",f:["Next to the Swantown launch","Rowing on Budd Inlet"],q:"Olympia Area Rowing Swantown Marina",src:["Experience Olympia","https://www.experienceolympia.com/directory/olympia-area-rowing/"]},
+{id:"boston",a:"sail",n:"Boston Harbor Marina and launch",c:"Nearby",k:"water",v:["water","nature"],s:"afternoon",d:"One of the few public access marinas in the area, open since the 1920s, about 7 miles north of Olympia with views of the Olympic Mountains.",f:["Beach open to marina visitors and dogs","Launch run by Thurston County Parks","Gateway to Hope and Squaxin islands"],q:"Boston Harbor Marina Olympia WA",src:["Experience Olympia","https://experienceolympia.com/directory/boston-harbor-marina"]},
+{id:"woodard",a:"bat",n:"Woodard Bay kayaking",c:"Nearby",k:"water",v:["water","nature"],s:"morning",d:"A calm paddle to a conservation area known for its bat nursery.",f:["Wildlife paddle","Details on Experience Olympia"],q:"Woodard Bay Conservation Area Olympia WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/"]},
+{id:"longlake",a:"lake",n:"Long Lake Park",c:"Lacey",k:"water",v:["water","family"],s:"afternoon",d:"A lakeside park with picnic tables, sand volleyball and a swim area, plus stand up paddleboard rentals on the water.",f:["2790 Carpenter Rd SE","Paddleboards reported at $25 per hour, $40 for two (older guide, confirm)","Reserve a day ahead"],q:"Long Lake Park 2790 Carpenter Rd SE Lacey WA",src:["Experience Olympia paddleboarding","https://graysharbortalk.com/2019/08/22/experience-olympia-paddleboarding"],src2:["Lacey Parks","https://laceyparks.org/parks/"]},
+{id:"squaxin",a:"forest",n:"Squaxin Park",c:"Olympia",k:"outdoors",v:["nature","family"],s:"morning",d:"A 314-acre park on the saltwater shore of Ellis Cove, formerly called Priest Point Park.",f:["314 acres","Saltwater shoreline on Ellis Cove"],q:"Squaxin Park Olympia WA",src:["Experience Olympia","https://www.experienceolympia.com/our-communities/olympia/"]},
+{id:"nisqually",a:"estuary",n:"Billy Frank Jr. Nisqually National Wildlife Refuge",c:"Nearby",k:"outdoors",v:["nature","family"],s:"morning",d:"Where the Nisqually River meets Puget Sound. Walk a mile-long boardwalk over the estuary, with a different view at every tide.",f:["Open sunrise to sunset, visitor center Wed to Sun 9 to 4","$3 per four adults, kids under 16 free, cash or check only","4 miles of trails, no pets"],q:"Billy Frank Jr. Nisqually National Wildlife Refuge 100 Brown Farm Rd NE Olympia",src:["U.S. Fish and Wildlife Service","https://fws.gov/refuge/billy-frank-jr-nisqually/visit-us"]},
+{id:"woodlandcreek",a:"lake",n:"Woodland Creek Community Park",c:"Lacey",k:"outdoors",v:["nature","family"],s:"afternoon",d:"A 72-acre park with a creek, a pond, picnic shelters and paved walkways, home to the Lacey Community Center.",f:["14-hole disc golf course, driving range, putting green","Open 7 AM to dark","No boating or swimming in Longs Pond"],q:"Woodland Creek Community Park 6729 Pacific Ave SE Lacey",src:["Lacey Parks","https://laceyparks.org/parks_trails/woodland-creek-community-park/"]},
+{id:"wonderwood",a:"forest",n:"Wonderwood Park",c:"Lacey",k:"outdoors",v:["nature","family"],s:"afternoon",d:"Forty acres of woodland in the middle of Lacey, with natural trails around a small lake fed by Woodland Creek.",f:["5304 32nd Ave SE","Open 7 AM to dark","Quarter-mile interpretive loop"],q:"Wonderwood Park 5304 32nd Ave SE Lacey",src:["City of Lacey","https://laceyparks.org/parks_trails/wonderwood-park/"]},
+{id:"lakelois",a:"lake",n:"Lake Lois Park",c:"Lacey",k:"outdoors",v:["nature"],s:"morning",d:"A quiet spot off Carpenter Road with lake access, bank fishing and a short natural trail.",f:["6020 7th Ave SE","Bank fishing","Picnic tables and paved parking"],q:"Lake Lois Park 6020 7th Ave SE Lacey",src:["Lacey Parks","https://laceyparks.org/?p=715"]},
+{id:"millersylvania",a:"lake",n:"Millersylvania State Park and Deep Lake",c:"Nearby",k:"outdoors",v:["nature","water"],s:"afternoon",d:"Launch a paddleboard on Deep Lake for a different kind of day on the water, away from the salt.",f:["Paddleboarding on Deep Lake","South of Olympia"],q:"Millersylvania State Park",src:["South Sound Talk","https://www.southsoundtalk.com/?p=23281"]},
+{id:"market",a:"market",n:"Olympia Farmers Market",c:"Olympia",k:"food",v:["food","family"],s:"morning",d:"Local produce, baked goods, cheese, seafood, flowers and crafts beside Percival Landing. Restaurants on site serve breakfast and brunch in high season.",f:["700 Capitol Way N, 10 AM to 3 PM","Apr to Oct Thu to Sun, Nov to Dec Sat and Sun, Jan to Mar Sat","Open year-round, (360) 352-9096"],q:"Olympia Farmers Market 700 Capitol Way N",src:["Farmland Information Center","https://markets.farmland.org/market/the-olympia-farmers-market/"],src2:["Olympia Farmers Market","https://olympiafarmersmarket.com/market-hours"]},
+{id:"dockside",a:"dining",n:"Dockside Bistro and Wine Bar",c:"Olympia",k:"food",v:["food","water"],s:"evening",d:"A Northwest wine bar and bistro on the water, opened in 2007 by Chef Laurie Nguyen.",f:["Northwest cuisine","Waterfront setting","Reservations on OpenTable"],q:"Dockside Bistro and Wine Bar Olympia WA",src:["Experience Olympia dining","https://www.experienceolympia.com/eat-and-drink/"]},
+{id:"anthonys",a:"dining",n:"Anthony's HomePort and Hearthfire Grill",c:"Olympia",k:"food",v:["food","water"],s:"evening",d:"Two waterfront Olympia dining rooms: seafood at HomePort and hearthfire steaks at Hearthfire Grill.",f:["Seafood and steak","Waterfront and outdoor dining","Reservations recommended"],q:"Anthony's HomePort Olympia WA",src:["Experience Olympia seafood","https://www.experienceolympia.com/eat-and-drink/seafood/"],src2:["Anthony's Hearthfire Grill","https://hearthfiregrill.com/"]},
+{id:"octapas",a:"dining",n:"Octapas Cafe",c:"Olympia",k:"food",v:["food"],s:"evening",d:"A warm, small-plates cafe next to Capitol Lake serving local seafood and produce.",f:["Fusion and eclectic","Beside Capitol Lake"],q:"Octapas Cafe Olympia WA",src:["Experience Olympia dining","https://www.experienceolympia.com/eat-and-drink/"]},
+{id:"downtown",a:"market",n:"Downtown restaurants and food trucks",c:"Olympia",k:"food",v:["food"],s:"afternoon",d:"Gardner's Restaurant is a pricey date-night pick near the waterfront. For something quick, food trucks gather on the corner of Fourth and Plum, including the well-loved Tacos California.",f:["Gardner's Restaurant","Tacos California food truck","Fourth and Plum"],q:"Fourth Ave and Plum St Olympia WA",src:["Time Out","https://timeout.com/olympia/restaurants/best-restaurants-in-olympia"]},
+{id:"laceydinner",a:"dining",n:"Dinner in Lacey",c:"Lacey",k:"food",v:["food"],s:"evening",d:"Bacco Trattoria Italiana makes a good dinner stop, and reservations help since seating is limited. Cooper's Food and Drink is a locally owned spot serving regional ingredients.",f:["Bacco Trattoria Italiana","Cooper's Food and Drink","Book ahead on busy nights"],q:"restaurants Lacey WA",src:["The Manual","https://themanual.com/travel/best-restaurants-olympia-washington"],src2:["OpenTable","https://www.opentable.com.au/nearby/restaurants-near-me-yelm"]},
+{id:"goats",a:"coffee",n:"Dancing Goats Coffee Bar",c:"Olympia",k:"food",v:["food"],s:"morning",d:"A local coffee bar with a downtown cafe, a good start before the market or the waterfront.",f:["Downtown cafe","Coffee bar"],q:"Dancing Goats Coffee Bar Olympia WA",src:["The Manual","https://themanual.com/travel/best-restaurants-olympia-washington"]},
+{id:"byway",a:"byway",n:"Thurston Bountiful Byway",c:"Nearby",k:"food",v:["food","nature"],s:"afternoon",d:"A 60-mile route of farms, tasting rooms and food stops around Thurston County, by car or bike.",f:["60 miles","Farm to table, wine, cider and beer stops"],q:"Thurston Bountiful Byway",src:["Experience Olympia","https://experienceolympia.com/our-communities/lacey"]},
+{id:"capitol",a:"capitol",n:"Washington State Capitol tours",c:"Olympia",k:"culture",v:["family"],s:"morning",d:"Tour the Capitol campus on the water's edge and see where state government meets.",f:["Guided tours available","Capitol campus in downtown Olympia"],q:"Washington State Capitol Olympia",src:["WA Dept of Enterprise Services","https://capitol.wa.gov/discover/parks-gardens"]},
+{id:"handson",a:"museum",n:"Hands On Children's Museum",c:"Olympia",k:"culture",v:["family"],s:"morning",d:"A hands-on museum that Experience Olympia features on its two-day family itinerary.",f:["Kid-focused exhibits","Downtown Olympia"],q:"Hands On Children's Museum Olympia WA",src:["Experience Olympia","https://experienceolympia.com/blog/you-belong-here"]},
+{id:"lott",a:"museum",n:"LOTT WET Science Center",c:"Olympia",k:"culture",v:["family","water"],s:"afternoon",d:"Free family fun at a science center with a viewing tower that looks out over the port, Capitol, Budd Inlet, the Olympic Mountains and Mt. Rainier.",f:["Free admission","360-degree viewing tower"],q:"LOTT WET Science Center Olympia WA",src:["Experience Olympia","https://www.experienceolympia.com/blog/discover-the-port-of-olympia-this-summer/"]},
+{id:"huntamer",a:"stage",n:"Huntamer Park",c:"Lacey",k:"culture",v:["family"],s:"afternoon",d:"Downtown Lacey's stage park, with summer concerts and car shows, a holiday tree lighting and lighted parade, plus kids' climbing rocks and picnic tables.",f:["618 Woodland Square Loop SE","Open 7 AM to dark","1.5 acres"],q:"Huntamer Park 618 Woodland Square Loop SE Lacey",src:["Lacey Parks","https://laceyparks.org/parks_trails/huntamer-park/"],src2:["Experience Olympia","https://www.experienceolympia.com/directory/huntamer-park-outdoors/"]},
+{id:"events",a:"events",n:"Capital Lakefair and Olympia Harbor Days",c:"Olympia",k:"culture",v:["family","food"],s:"evening",d:"Two of the area's best-known community events, held at the waterfront. Check the calendar for this year's dates.",f:["Capital Lakefair at 5th and Water","Olympia Harbor Days","Dates change each year"],q:"Capital Lakefair Olympia WA",src:["Experience Olympia","https://experienceolympia.com/blog/you-belong-here"]},
+{id:"greatwolf",a:"waterpark",n:"Great Wolf Lodge water park",c:"Nearby",k:"culture",v:["family"],s:"afternoon",d:"An indoor water park resort in Grand Mound, a rainy-day option for families south of Olympia.",f:["Grand Mound","Indoor water park"],q:"Great Wolf Lodge Grand Mound WA",src:["Great Wolf Lodge","https://www.greatwolf.com/"]},
+{id:"ebike",a:"bike",n:"E-bike the region",c:"Nearby",k:"life",v:["nature","family"],s:"afternoon",d:"Rent an e-bike to cover Olympia, Lacey and Tumwater without the hills getting in the way. Thurston County publishes a free bike map.",f:["Bike map at trpc.org","Rentals across the region"],q:"e-bike rental Olympia WA",src:["Experience Olympia blog","https://www.experienceolympia.com/blog/"],src2:["Visitor guide","https://issuu.com/visit_olympia/docs/2024_guidebook_-_digital"]},
+{id:"yoga",a:"yoga",n:"Firefly Yoga in Lacey",c:"Lacey",k:"life",v:[],s:"morning",d:"A neighborhood yoga studio for a slower morning in Lacey.",f:["4450 Pacific Ave SE","(360) 480-7917"],q:"Firefly Yoga Lacey WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/"]}
+];
+var BOAT=[
+["Swantown Marina","Public boat launch onto Budd Inlet, 70 guest slips, 650+ permanent slips. Kayak and paddle launch point.","1022 Marine Dr NE, Olympia",["Experience Olympia","https://experienceolympia.com/directory/swantown-marina"]],
+["Percival Landing","Public moorage at the south end of West Bay. D dock has no shore power and costs less, E dock has power, F dock is a pump-out.","217 Thurston Ave NW, Olympia",["PredictWind","https://explore.predictwind.com/it/marinas/united-states/washington/percival-landing"]],
+["West Bay Marina","Sea kayak rentals from Tugboat Annie's, with routes south to downtown or north along the shore.","2100 W Bay Dr NW, Olympia",["Experience Olympia","https://www.experienceolympia.com/directory/tugboat-annies-kayak-rentals/"]],
+["Boston Harbor Marina","Public access marina since the 1920s, beach, gift shop, and the Thurston County launch next door.","About 7 miles north of Olympia",["Experience Olympia","https://experienceolympia.com/directory/boston-harbor-marina"]],
+["Boston Harbor launch","Starting point for Budd and Eld inlets, Dana Passage and Hope, Squaxin and Harstine islands. Parking is limited for kayakers.","Boston Harbor Rd NE at 73rd Ave",["The Mountaineers","https://mountaineers.org/activities/routes-places/boston-harbor-area-review/boston-harbor-vicinity"]]
+];
+var PINS=[
+{x:233,y:48,l:"Boston Harbor",item:"boston",a:"end",dx:-16},
+{x:276,y:349,l:"Squaxin Park",item:"squaxin"},
+{x:263,y:413,l:"Swantown",item:"swantown"},
+{x:246,y:447,l:"Percival Landing",item:"percival",a:"end",dx:-16},
+{x:179,y:411,l:"West Bay",item:"tugboat",a:"end",dx:-16},
+{x:242,y:508,l:"Capitol Lake",item:"capitol"},
+{x:584,y:500,l:"Lacey parks",item:"woodlandcreek",a:"end",dx:-16}
+];
+var state={cat:"all",city:"all",q:""};
+var saved=[];
+try{saved=JSON.parse(localStorage.getItem("oly-lacey-saved")||"[]")}catch(e){saved=[]}
+function persist(){try{localStorage.setItem("oly-lacey-saved",JSON.stringify(saved))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function byId(id){for(var i=0;i<I.length;i++)if(I[i].id===id)return I[i];return null}
+function art(it){return scene(it.a,it.k)}
+/* chips */
+function makeChips(el,items,key){
+items.forEach(function(it){
+var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("data-v",it.v);
+b.innerHTML=(it.dot?'<i style="background:'+it.dot+'"></i>':"")+esc(it.l);
+b.addEventListener("click",function(){state[key]=it.v;syncChips();render()});
+el.appendChild(b);
+});
+}
+function syncChips(){
+[["catRow","cat"],["cityRow","city"]].forEach(function(p){[].forEach.call(document.getElementById(p[0]).querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c.getAttribute("data-v")===state[p[1]]?"true":"false")})});
+}
+var catItems=[{v:"all",l:"Everything"}];for(var k in CATS)catItems.push({v:k,l:CATS[k],dot:CCOL[k]});
+makeChips(document.getElementById("catRow"),catItems,"cat");
+makeChips(document.getElementById("cityRow"),[{v:"all",l:"All areas"}].concat(CITIES.map(function(c){return{v:c,l:c==="Nearby"?"Nearby day trips":c}})),"city");
+syncChips();
+function match(it){
+if(state.cat!=="all"&&it.k!==state.cat)return false;
+if(state.city!=="all"&&it.c!==state.city)return false;
+if(state.q){var h=(it.n+" "+it.d+" "+it.f.join(" ")+" "+CATS[it.k]+" "+it.c).toLowerCase();if(h.indexOf(state.q)<0)return false}
+return true;
+}
+function render(){
+var list=I.filter(match),g=document.getElementById("grid");
+document.getElementById("count").textContent=list.length+(list.length===1?" place":" places");
+if(!list.length){g.innerHTML='<div class="empty">Nothing matches. Clear the search or choose a different interest.</div>';return}
+g.innerHTML=list.map(function(it){
+var on=saved.indexOf(it.id)>=0;
+return '<article class="card" style="--cc:'+CCOL[it.k]+'"><div class="ph">'+art(it)+'</div><div class="body"><div class="meta"><span class="cat">'+esc(CATS[it.k])+'</span><span>'+esc(it.c)+'</span></div>'+
+'<h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p><ul>'+it.f.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+
+'<div class="actions"><button class="btn" type="button" data-save="'+it.id+'" aria-pressed="'+on+'">'+(on?"Saved":"Save")+'</button>'+
+'<a class="btn" href="'+mapUrl(it.q)+'" target="_blank" rel="noopener">Map</a>'+
+'<span class="src"><a href="'+it.src[1]+'" target="_blank" rel="noopener">'+esc(it.src[0])+'</a>'+(it.src2?' · <a href="'+it.src2[1]+'" target="_blank" rel="noopener">'+esc(it.src2[0])+'</a>':"")+'</span></div></div></article>';
+}).join("");
+}
+document.getElementById("grid").addEventListener("click",function(e){var b=e.target.closest("[data-save]");if(b)toggle(b.getAttribute("data-save"))});
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+/* saved list */
+function toggle(id){var i=saved.indexOf(id);if(i>=0)saved.splice(i,1);else saved.push(id);persist();updateList();render();buildDay(true);showPin(curPin)}
+function updateList(){
+document.getElementById("listCount").textContent=saved.length;
+var body=document.getElementById("listBody");
+if(!saved.length){body.innerHTML='<p style="margin:0;color:var(--gray)">Nothing saved yet. Press Save on any card.</p>';return}
+body.innerHTML="<ol>"+saved.map(function(id){var it=byId(id);return it?'<li><b>'+esc(it.n)+'</b> ('+esc(it.c)+') <button class="btn rm" type="button" data-rm="'+id+'">Remove</button></li>':""}).join("")+"</ol>";
+}
+document.getElementById("listBody").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b)toggle(b.getAttribute("data-rm"))});
+var dlg=document.getElementById("listDlg");
+document.getElementById("openList").addEventListener("click",function(){document.getElementById("copyMsg").textContent="";updateList();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+document.getElementById("closeList").addEventListener("click",function(){dlg.close()});
+document.getElementById("clearList").addEventListener("click",function(){saved=[];persist();updateList();render();buildDay(true);showPin(curPin)});
+document.getElementById("copyList").addEventListener("click",function(){
+var t=saved.map(function(id){var it=byId(id);return it?"- "+it.n+" ("+it.c+") "+mapUrl(it.q):""}).join("\n");
+var m=document.getElementById("copyMsg");
+if(!t){m.textContent="Save a place first.";return}
+try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied."},function(){m.textContent="Copy was blocked. Select the names and copy by hand."})}catch(e){m.textContent="Copy was blocked. Select the names and copy by hand."}
+});
+/* map */
+var curPin=3;
+var pinsEl=document.getElementById("pins");
+pinsEl.innerHTML=PINS.map(function(p,i){
+var a=p.a||"start",dx=a==="end"?-16:16;
+return '<g class="pin" role="button" tabindex="0" data-pin="'+i+'" aria-label="'+esc(p.l)+'" aria-pressed="false"><circle class="halo" cx="'+p.x+'" cy="'+p.y+'" r="17"/><circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="8"/><text x="'+(p.x+dx)+'" y="'+(p.y+5)+'" text-anchor="'+a+'">'+esc(p.l)+'</text></g>';
+}).join("");
+function showPin(i){
+curPin=i;var p=PINS[i],it=byId(p.item);
+[].forEach.call(pinsEl.querySelectorAll(".pin"),function(g){g.setAttribute("aria-pressed",g.getAttribute("data-pin")==String(i)?"true":"false")});
+var on=saved.indexOf(it.id)>=0;
+document.getElementById("detail").innerHTML='<div class="ph">'+art(it)+'</div><div class="in"><div class="meta" style="color:#7e929c;font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase">'+esc(CATS[it.k])+' · '+esc(it.c)+'</div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p><ul>'+it.f.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><button class="btn" type="button" data-save="'+it.id+'">'+(on?"Saved":"Save")+'</button><a class="btn" href="'+mapUrl(it.q)+'" target="_blank" rel="noopener">Map</a><a class="sl" href="'+it.src[1]+'" target="_blank" rel="noopener">Source: '+esc(it.src[0])+'</a></div></div>';
+}
+pinsEl.addEventListener("click",function(e){var g=e.target.closest(".pin");if(g)showPin(+g.getAttribute("data-pin"))});
+pinsEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var g=e.target.closest(".pin");if(g){e.preventDefault();showPin(+g.getAttribute("data-pin"))}}});
+document.getElementById("detail").addEventListener("click",function(e){var b=e.target.closest("[data-save]");if(b)toggle(b.getAttribute("data-save"))});
+document.getElementById("boatRows").innerHTML=BOAT.map(function(r){return"<tr><td><b>"+esc(r[0])+"</b></td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+'</td><td><a href="'+r[3][1]+'" target="_blank" rel="noopener">'+esc(r[3][0])+"</a></td></tr>"}).join("");
+/* day planner */
+var SLOTS=[["morning","Morning","9 AM"],["afternoon","Afternoon","1 PM"],["evening","Evening","6 PM"]];
+var bump=0;
+function pick(vibe,base,slot,used){
+function ok(it,nv,nb){if(used[it.id]||it.s!==slot)return false;if(nv&&it.v.indexOf(vibe)<0)return false;if(nb&&base!=="any"&&it.c!==base&&it.c!=="Nearby")return false;return true}
+var pools=[I.filter(function(it){return ok(it,true,true)}),I.filter(function(it){return ok(it,true,false)}),slot==="evening"?I.filter(function(it){return it.k==="food"&&ok(it,false,true)}):[],I.filter(function(it){return ok(it,false,true)})];
+for(var p=0;p<pools.length;p++){if(pools[p].length)return pools[p][bump%pools[p].length]}
+return null;
+}
+function buildDay(){
+var vibe=document.getElementById("vibe").value,base=document.getElementById("base").value,used={},out="";
+SLOTS.forEach(function(s){
+var it=pick(vibe,base,s[0],used);if(!it)return;used[it.id]=1;
+var on=saved.indexOf(it.id)>=0;
+out+='<div class="stop"><div class="ph">'+art(it)+'</div><div class="in"><div class="when">'+s[2]+' · '+s[1]+'</div><h3>'+esc(it.n)+'</h3><p>'+esc(it.d)+'</p><div class="links"><button class="btn" type="button" data-save="'+it.id+'">'+(on?"Saved":"Save")+'</button><a class="btn" href="'+mapUrl(it.q)+'" target="_blank" rel="noopener">Map</a><a class="s" href="'+it.src[1]+'" target="_blank" rel="noopener">Source: '+esc(it.src[0])+'</a></div></div></div>';
+});
+document.getElementById("timeline").innerHTML=out;
+}
+document.getElementById("build").addEventListener("click",function(){bump++;buildDay()});
+document.getElementById("vibe").addEventListener("change",function(){bump=0;buildDay()});
+document.getElementById("base").addEventListener("change",function(){bump=0;buildDay()});
+document.getElementById("timeline").addEventListener("click",function(e){var b=e.target.closest("[data-save]");if(b)toggle(b.getAttribute("data-save"))});
+/* sources */
+/* new sections */
+function lk(a){return '<a href="'+a[1]+'" target="_blank" rel="noopener">'+esc(a[0])+'</a>'}
+function xcard(o){
+return '<article class="card" style="--cc:'+CCOL[o.k]+'"><div class="ph">'+scene(o.a,o.k)+'</div><div class="body"><div class="meta"><span class="cat">'+esc(o.tag)+'</span><span>'+esc(o.where)+'</span></div><h3>'+esc(o.n)+'</h3><p>'+esc(o.d)+'</p><ul>'+o.f.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul><div class="actions"><a class="btn" href="'+mapUrl(o.q)+'" target="_blank" rel="noopener">Map</a><span class="src">'+o.src.map(lk).join(" · ")+'</span></div></div></article>';
+}
+function scard(o){
+return '<article class="st"><div class="top"><h3>'+esc(o.n)+'</h3><span class="tag">'+esc(o.t)+'</span></div><p>'+esc(o.d)+'</p><p class="ad">'+esc(o.ad)+'</p><div class="actions"><a class="btn" href="'+mapUrl(o.q)+'" target="_blank" rel="noopener">Map</a> <span class="src">'+lk(o.src)+'</span></div></article>';
+}
+function rowChips(id,items,cb){
+var el=document.getElementById(id);
+items.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=v;b.setAttribute("aria-pressed",i===0?"true":"false");
+b.addEventListener("click",function(){[].forEach.call(el.children,function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");cb(i===0?"all":v)});el.appendChild(b)});
+}
+var TRAILS=[
+{n:"Karen Fraser Woodland Trail",a:"forest",k:"outdoors",tag:"Walk or bike",where:"Olympia to Lacey",d:"A woodland path linking downtown Olympia to Lacey.",f:["About 5 miles (sources list 4.7 to 5.2), Capitol Gateway Park to Woodland Creek Community Park","Crosses the Chehalis Western Trail at about 2.5 miles","Olympia trailhead at 1600 Eastside Street SE"],q:"1600 Eastside St SE, Olympia, WA",src:[["TrailLink","https://www.traillink.com/trail/woodland-trail/"]]},
+{n:"Chehalis Western Trail",a:"forest",k:"outdoors",tag:"Paved",where:"Woodard Bay to Yelm-Rainier-Tenino Trail",d:"The long paved spine of the region, with trailheads at Woodard Bay and Chambers Lake.",f:["About 22 paved miles","Meets the Karen Fraser Woodland Trail near Lacey"],q:"Chehalis Western Trail Woodard Bay trailhead, Olympia, WA",src:[["Thurston County trails","https://thurstoncountywa.gov/trails"],["TrailLink","https://www.traillink.com/trail/chehalis-western-trail/"]]},
+{n:"Percival Landing boardwalk",a:"boardwalk",k:"water",tag:"Waterfront",where:"Downtown Olympia",d:"A boardwalk walk along Budd Inlet, a few steps from downtown restaurants and the farmers market.",f:["About 0.9 miles of boardwalk","Boats, marina views and public art"],q:"Percival Landing Park, Olympia, WA",src:[["Percival Landing","https://www.experienceolympia.com/directory/percival-landing"]]},
+{n:"Nisqually refuge trails",a:"estuary",k:"outdoors",tag:"Boardwalk",where:"Nisqually, near Lacey",d:"Flat boardwalk and dike trails through an estuary with plenty of birds.",f:["About 4 miles of trails","Check the refuge page for hours and fees"],q:"Billy Frank Jr. Nisqually National Wildlife Refuge",src:[["Refuge trails","https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails"]]},
+{n:"Tumwater Falls Trail",a:"forest",k:"outdoors",tag:"Urban trail",where:"Tumwater",d:"A short urban trail with waterfall views just south of downtown Olympia.",f:["Waterfall views along the Deschutes River"],q:"Tumwater Falls Park, Tumwater, WA",src:[["Scenic Washington","https://scenicwa.com/poi/tumwater-falls"]]}
+];
+document.getElementById("trailGrid").innerHTML=TRAILS.map(xcard).join("");
+var WEST=[
+{n:"Evergreen Geoduck Beach Trail",a:"forest",k:"outdoors",tag:"Forest to beach",where:"The Evergreen State College",d:"A forest walk through the campus to the beach on Eld Inlet. The E1 trail crosses a bridge over Barking Dog Creek.",f:["About 1.6 miles round trip, 238 feet of climbing","Trailhead map at Lot F on Driftwood Road","The campus has more trails, including to the Organic Farm"],q:"Evergreen State College Lot F, Driftwood Rd NW, Olympia, WA",src:[["Experience Olympia","https://www.experienceolympia.com/blog/summer-hiking-in-olympia-through-a-coastal-forest-on-the-evergreen-geoduck-trail/"],["South Sound Talk","https://www.southsoundtalk.com/2022/10/03/walk-hike-or-run-the-evergreen-state-colleges-trails-in-olympia/"]]},
+{n:"Evergreen Parkway path",a:"forest",k:"outdoors",tag:"Paved path",where:"Cooper Point",d:"A shaded multi-use path along Evergreen Parkway that passes the college.",f:["South about 2 miles to Highway 101","East about 1.5 miles to Cooper Point Rd"],q:"Evergreen Pkwy NW, Olympia, WA",src:[["Great Runs","https://greatruns.com/evergreen-state-college-area-roads/"],["Komoot","https://www.komoot.com/smarttour/e1742029215/evergreen-parkway-bike-path-loop-the-evergreen-state-college"]]},
+{n:"Grass Lake Nature Park",a:"estuary",k:"outdoors",tag:"Easy loop",where:"700 Kaiser Rd NW",d:"A peaceful wetland loop with a paved trail, a boardwalk and an unpaved forest trail.",f:["Rated easy by Washington Trails Association","Dogs on leash allowed"],q:"Grass Lake Nature Park, 700 Kaiser Rd NW, Olympia, WA",src:[["WTA","https://www.wta.org/go-outside/go-hiking/hikes/grass-lake-nature-park"],["City map PDF","https://cms7files.revize.com/olympia/Document_center/Services/Parks%20&%20Recreation/Parks%20&%20Trails/Grass%20Lake%20Map%20Website_v3.pdf"]]},
+{n:"Yauger Park loop",a:"forest",k:"outdoors",tag:"Quick walk",where:"West Olympia",d:"A short loop around a green park in the city.",f:["1.0 mile round trip, 37 feet of climbing","No parking fee"],q:"Yauger Park, Olympia, WA",src:[["WTA","https://www.wta.org/go-hiking/hikes/yauger-park"]]},
+{n:"Capitol Lake loop",a:"lake",k:"water",tag:"Lakeside",where:"Heritage Park, downtown",d:"A loop around Capitol Lake with views of the Legislative Building dome.",f:["About 1.6 miles around the north basin","Heritage Park trail climbs to the West Capitol Campus","Dogs allowed"],q:"Heritage Park, 701 Water St SW, Olympia, WA",src:[["State DES","https://des.wa.gov/parks-and-attractions/capitol-lake-trails"],["Capitol Campus","https://capitol.wa.gov/discover/parks-gardens"]]}
+];
+document.getElementById("westGrid").innerHTML=WEST.map(xcard).join("");
+document.getElementById("mapLinks").innerHTML=[
+["Thurston County trails","Trail list, maps and trailhead details","https://thurstoncountywa.gov/trails"],
+["TRPC bicycle map","Regional map of paths, lanes and routes","https://www.trpc.org/629/Bike-Map-Home"],
+["Karen Fraser Woodland Trail","Route map and trail description","https://www.traillink.com/trail/woodland-trail/"],
+["Chehalis Western Trail","Route map and trailheads","https://www.traillink.com/trail/chehalis-western-trail/"],
+["Evergreen campus trails","Evergreen State College forest and beach","https://www.evergreen.edu/node/6135311"],
+["Grass Lake map (PDF)","City of Olympia trail map","https://cms7files.revize.com/olympia/Document_center/Services/Parks%20&%20Recreation/Parks%20&%20Trails/Grass%20Lake%20Map%20Website_v3.pdf"],
+["Capitol Lake trails","Loop and Heritage Park trail map","https://des.wa.gov/sites/default/files/2022-06/HeritageParkTrails.pdf"]
+].map(function(m){return '<a href="'+m[2]+'" target="_blank" rel="noopener"><b>'+m[0]+'</b><span>'+m[1]+'</span><em>Open map</em></a>'}).join("");
+var GRO=[
+{n:"Costco Tumwater",a:"Tumwater",t:"Warehouse",d:"Warehouse club with a tire center, south of Olympia.",ad:"5500 Littlerock Rd SW, Tumwater. Mon to Fri 9 to 8:30, Sat 9 to 7, Sun 9 to 6 (Executive hours). (360) 357-6580.",q:"Costco 5500 Littlerock Rd SW, Tumwater, WA",src:["Costco","https://www.costco.com/warehouse-locations/-64.html"]},
+{n:"Costco Lacey",a:"Lacey",t:"Warehouse",d:"Warehouse club with a tire center.",ad:"1470 Marvin Rd NE. Mon to Fri 9 to 8:30, Sat 9 to 7 (Executive hours). (360) 412-3500.",q:"Costco 1470 Marvin Rd NE, Lacey, WA",src:["Costco","https://www.costco.com/warehouse-locations/-740.html"]},
+{n:"WinCo Foods",a:"Olympia",t:"Discount",d:"Low-price grocery on the Martin Way corridor between Olympia and Lacey.",ad:"7540 Martin Way E. Lacey store phone (360) 292-7380.",q:"WinCo Foods 7540 Martin Way E, Olympia, WA",src:["WinCo Foods","https://www.wincofoods.com/"]},
+{n:"Walmart Supercenter",a:"Lacey",t:"Supermarket",d:"Groceries and general merchandise.",ad:"1401 Galaxy Dr NE. Daily 6 am to 11 pm.",q:"Walmart 1401 Galaxy Dr NE, Lacey, WA",src:["Walmart","https://www.walmart.com/store/3531"]},
+{n:"Safeway, Pacific Ave",a:"Lacey",t:"Supermarket",d:"Full-service grocery in Lacey.",ad:"6200 Pacific Ave SE. Another store at 4280 Martin Way E.",q:"Safeway 6200 Pacific Ave SE, Lacey, WA",src:["Safeway","https://local.safeway.com/safeway/wa/lacey/6200-pacific-ave-se.html"]},
+{n:"Fred Meyer",a:"Lacey",t:"Supermarket",d:"Groceries plus a general merchandise store.",ad:"700 Sleater Kinney Rd SE, Lacey.",q:"Fred Meyer 700 Sleater Kinney Rd SE, Lacey, WA",src:["Fred Meyer","https://www.fredmeyer.com/stores/search"]},
+{n:"QFC",a:"Lacey",t:"Supermarket",d:"Neighborhood supermarket.",ad:"4775 Whitman Ln SE, Lacey.",q:"QFC 4775 Whitman Ln SE, Lacey, WA",src:["QFC","https://www.qfc.com/stores/search"]},
+{n:"Grocery Outlet",a:"Olympia",t:"Discount",d:"Discount grocery with changing stock.",ad:"8221 Martin Way E.",q:"Grocery Outlet 8221 Martin Way E, Olympia, WA",src:["Grocery Outlet","https://www.groceryoutlet.com/store-locator"]},
+{n:"Trader Joe's",a:"Olympia",t:"Specialty",d:"Private-label groceries and snacks.",ad:"1530 Black Lake Blvd SW.",q:"Trader Joe's 1530 Black Lake Blvd SW, Olympia, WA",src:["Trader Joe's","https://www.google.com/maps/search/?api=1&query=Trader+Joe%27s+Olympia+WA"]},
+{n:"Olympia Food Co-op",a:"Olympia",t:"Specialty",d:"Community-owned natural foods market with two stores.",ad:"3111 Pacific Ave SE (Eastside) and 920 Rogers St NW (Westside).",q:"Olympia Food Co-op, Olympia, WA",src:["Olympia Food Co-op","https://www.olympiafood.coop/"]},
+{n:"Olympia Farmers Market",a:"Olympia",t:"Specialty",d:"Local produce, flowers and food stalls at the north end of downtown.",ad:"700 Capitol Way N.",q:"Olympia Farmers Market, 700 Capitol Way N, Olympia, WA",src:["Farmers Market","https://www.olympiafarmersmarket.com/"]}
+],gA="all",gT="all";
+function gr(){document.getElementById("grocGrid").innerHTML=GRO.filter(function(o){return(gA==="all"||o.a===gA)&&(gT==="all"||o.t===gT)}).map(scard).join("")||'<div class="empty">No stores match.</div>'}
+rowChips("gAreaRow",["All areas","Lacey","Olympia","Tumwater"],function(v){gA=v;gr()});
+rowChips("gTypeRow",["All types","Warehouse","Discount","Supermarket","Specialty"],function(v){gT=v;gr()});gr();
+var CM=[
+{n:"Auburn",mi:41,min:45,max:55,list:["Mostly I-5 north, then SR 18 or SR 167 depending on traffic","About 45 to 55 minutes in normal traffic, depending on the source"],src:[["Wanderlog","https://wanderlog.com/drive/between/58469/59112/olympia-to-auburn-drive"],["US Trip Planner","https://www.ustripplanner.com/trip/olympia-wa-to-auburn-wa"]]},
+{n:"SeaTac",mi:50,min:60,max:73,list:["I-5 north to SR 518 and the airport exit","Sound Transit route 594 takes about 1 hour 45 minutes","Private airport buses take about 1 hour 30 minutes"],src:[["Airport guide","https://www.airport.guide/ksea/wa/thurston-co/olympia"],["Uber route page","https://www.uber.com/global/en/r/routes/sea-to-olympia-wa"]]},
+{n:"Bellingham",mi:150,min:166,max:187,list:["I-5 north through Tacoma, Seattle and Everett, about 2 hours 46 minutes to 3 hours 7 minutes depending on the source","Amtrak Cascades runs once daily from the Olympia-Lacey station, about 4 hours","Greyhound takes about 3 hours 39 minutes"],src:[["Rome2rio","https://www.rome2rio.com/s/Olympia/Bellingham"],["US Trip Planner","https://www.ustripplanner.com/trip/olympia-wa-to-bellingham-wa"],["Greyhound","https://www.greyhound.com/bus-routes/olympia-wa-bellingham-wa"]]},
+{n:"Yakima",mi:147,min:177,max:210,list:["Most drivers go over US-12 and White Pass, about 140 to 150 miles","About 3 hours is typical, and Seattle-side I-90 is the longer alternative","Mountain pass: winter tires or chains may be required, and no direct bus runs"],src:[["Distance estimate","https://distancefrom.co/distance/olympia-to-yakima/"],["Road trip guide","https://blog.wayro.ai/olympia-yakima-road-trip-scenic-stops-tips"]]},
+{n:"Portland",mi:114,min:115,max:121,list:["I-5 south the whole way","Amtrak Cascades from the Olympia-Lacey station takes about 2 hours","FlixBus runs about 1 hour 55 minutes"],src:[["Rome2rio","https://www.rome2rio.com/s/Olympia/Portland"],["Amtrak station","https://www.amtrak.com/stations/OLW"]]}
+];
+CM.sort(function(a,b){return a.min-b.min});
+var cmI=0;
+function cmDraw(){
+var c=CM[cmI];
+document.getElementById("cmPanel").innerHTML='<h3>Olympia to '+c.n+'</h3><div class="nums"><div><b>'+c.mi+'</b><span>miles</span></div><div><b>'+c.min+(c.max>c.min?"+":"")+'</b><span>minutes, no traffic</span></div></div><ul>'+c.list.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>'+'<p style="margin:14px 0 0"><a class="pill solid" style="display:inline-block;color:#000" href="https://www.google.com/maps/dir/?api=1&origin=Olympia%2C+WA&destination='+encodeURIComponent(c.n+(c.n==="SeaTac"?" Airport":"")+", "+(c.n==="Portland"?"OR":"WA"))+'&travelmode=driving" target="_blank" rel="noopener">Directions in Google Maps</a></p>'+c.src.map(lk).join(" · ");
+document.getElementById("cmBars").innerHTML='<h3>Drive time compared</h3>'+CM.map(function(d,i){return '<div class="bar'+(i===cmI?" on":"")+'"><span>'+d.n+'</span><i><u style="width:'+Math.round(d.min/2.1)+'%"></u></i><span>'+d.min+' min</span></div>'}).join("");
+}
+rowChips("cmRow",CM.map(function(d){return d.n}),function(v){cmI=v==="all"?0:CM.map(function(d){return d.n}).indexOf(v);cmDraw()});cmDraw();
+var SHOP=[
+{n:"Capital Mall",a:"Olympia",t:"Mall",d:"Over 100 shops, about 10 restaurants and a movie theater. Anchors include Macy's, JCPenney, REI, Dick's, Best Buy and Total Wine.",ad:"625 Black Lake Blvd SW, Olympia.",q:"Capital Mall, 625 Black Lake Blvd SW, Olympia, WA",src:["Wikipedia","https://en.wikipedia.org/wiki/Capital_Mall"]},
+{n:"Target Place Plaza",a:"Olympia",t:"Big box",d:"Retail center beside Capital Mall with Target, Ross, DSW, Ulta Beauty, Famous Footwear and Macy's Furniture Gallery.",ad:"West Olympia, off Black Lake Blvd.",q:"Target, Capital Mall Dr SW, Olympia, WA",src:["Cafaro brochure","https://www.cafarocompany.com/wp-content/uploads/Target_Place_Plaza_Brochure-5.pdf"]},
+{n:"Home Depot",a:"Olympia",t:"Big box",d:"Home improvement store, open Sundays 7 am to 8 pm.",ad:"1325 Fones Rd SE, Olympia.",q:"Home Depot, 1325 Fones Rd SE, Olympia, WA",src:["Home Depot","https://www.homedepot.com/l/"]},
+{n:"Costco Tumwater",a:"Tumwater",t:"Big box",d:"Warehouse club on Littlerock Road.",ad:"5500 Littlerock Rd SW, Tumwater.",q:"Costco 5500 Littlerock Rd SW, Tumwater, WA",src:["Costco","https://www.costco.com/warehouse-locations/-64.html"]},
+{n:"Costco Lacey",a:"Lacey",t:"Big box",d:"Warehouse club on Lacey's main retail corridor.",ad:"1470 Marvin Rd NE, Lacey.",q:"Costco 1470 Marvin Rd NE, Lacey, WA",src:["Costco","https://www.costco.com/warehouse-locations/-740.html"]},
+{n:"Walmart Supercenter",a:"Lacey",t:"Big box",d:"General merchandise and groceries.",ad:"1401 Galaxy Dr NE, Lacey. Daily 6 am to 11 pm.",q:"Walmart 1401 Galaxy Dr NE, Lacey, WA",src:["Walmart","https://www.walmart.com/store/3531"]},
+{n:"Browsers Bookshop",a:"Downtown",t:"Books and gifts",d:"Women-owned independent bookstore, around since 1935.",ad:"Downtown Olympia.",q:"Browsers Bookshop, Olympia, WA",src:["Experience Olympia","https://www.experienceolympia.com/our-communities/olympia/you-belong-here/"]},
+{n:"Captain Little",a:"Downtown",t:"Books and gifts",d:"Longtime children's toy store.",ad:"Downtown Olympia.",q:"Captain Little toy store, Olympia, WA",src:["Shopping guide","https://www.experienceolympia.com/things-to-do/shopping/"]},
+{n:"Archibald Sisters",a:"Downtown",t:"Boutique",d:"Eclectic boutique with over 150 custom-blended fragrances, gifts and apparel.",ad:"406 Capitol Way S.",q:"Archibald Sisters, 406 Capitol Way S, Olympia, WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/shopping/the-gift-of-bittersweet-chocolates/"]},
+{n:"Ember Goods",a:"Downtown",t:"Boutique",d:"Family-owned coffee shop and shop with local, adventure-ready goods.",ad:"422 Washington St SE.",q:"Ember Goods, 422 Washington St SE, Olympia, WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/shopping/the-gift-of-bittersweet-chocolates/"]},
+{n:"Psychic Sister",a:"Downtown",t:"Boutique",d:"Tarot, esoterica and vintage-style goods.",ad:"109 5th Ave SE.",q:"Psychic Sister, 109 5th Ave SE, Olympia, WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/shopping/the-gift-of-bittersweet-chocolates/"]},
+{n:"Tumwater Craft District",a:"Tumwater",t:"Makers",d:"Open-air craft district with shops, a market building and local makers.",ad:"4242 Capitol Blvd SE, Tumwater.",q:"Tumwater Craft District, 4242 Capitol Blvd SE, Tumwater, WA",src:["Experience Olympia","https://www.experienceolympia.com/blog/unique-shopping-experiences-along-the-thurston-bountiful-byway/"]},
+{n:"Olympia Farmers Market",a:"Downtown",t:"Makers",d:"Produce, crafts and food next to the harbor.",ad:"700 Capitol Way N. (360) 352-9096.",q:"Olympia Farmers Market, 700 Capitol Way N, Olympia, WA",src:["Experience Olympia","https://www.experienceolympia.com/things-to-do/shopping/local-makers-holiday-gift-guide/"]},
+{n:"Stottle Winery",a:"Lacey",t:"Makers",d:"Tasting room and wine shop.",ad:"2641 Willamette Dr NE, Ste E, Lacey.",q:"Stottle Winery, 2641 Willamette Dr NE, Lacey, WA",src:["Experience Olympia","https://www.experienceolympia.com/blog/unique-shopping-experiences-along-the-thurston-bountiful-byway/"]}
+],sA="all",sT="all";
+function sh(){document.getElementById("shopGrid").innerHTML=SHOP.filter(function(o){return(sA==="all"||o.a===sA)&&(sT==="all"||o.t===sT)}).map(scard).join("")||'<div class="empty">No shops match.</div>'}
+rowChips("sAreaRow",["All areas","Downtown","Olympia","Lacey","Tumwater"],function(v){sA=v;sh()});
+rowChips("sTypeRow",["All types","Mall","Big box","Boutique","Books and gifts","Makers"],function(v){sT=v;sh()});sh();
+var EAT=[
+{n:"Tugboat Annie's",a:"dining",k:"food",tag:"Waterfront",where:"2100 W Bay Dr NW",d:"Family-friendly waterfront restaurant, home of the Barge Burger. The kayak rental shop is next door.",f:["Open since 1999","(360) 943-1850"],q:"Tugboat Annie's, 2100 W Bay Dr NW, Olympia, WA",src:[["Experience Olympia","https://www.experienceolympia.com/directory/tugboat-annies"]]},
+{n:"Anthony's Hearthfire Grill",a:"dining",k:"food",tag:"Over the water",where:"1675 Marine Dr NE",d:"Built on pilings over Budd Inlet, with guest moorage next door.",f:["Daily 11:30 am to 9 pm","Happy hour Mon to Fri 3 to 6:30 pm, bar only"],q:"Anthony's Hearthfire Grill, 1675 Marine Dr NE, Olympia, WA",src:[["Anthony's","https://hearthfiregrill.com/"]]},
+{n:"The Olympia Oyster House",a:"dining",k:"food",tag:"Seafood",where:"320 4th Ave W",d:"Longtime oyster and seafood spot west of the harbor.",f:["(360) 753-7000"],q:"The Olympia Oyster House, 320 4th Ave W, Olympia, WA",src:[["Experience Olympia seafood","https://www.experienceolympia.com/eat-and-drink/seafood/"]]}
+];
+document.getElementById("eatGrid").innerHTML=EAT.map(xcard).join("");
+document.getElementById("moreEat").innerHTML=[
+["Anthony's HomePort","704 Columbia St NW, next to the farmers market","https://www.experienceolympia.com/eat-and-drink/seafood/"],
+["Chelsea Farms Oyster Bar","222 Capitol Way N","https://www.experienceolympia.com/eat-and-drink/seafood/"],
+["Budd Bay Cafe","525 Columbia St NW","https://www.experienceolympia.com/eat-and-drink/"],
+["Cynara","Downtown Olympia","https://www.experienceolympia.com/eat-and-drink/"]
+].map(function(m){return '<a href="'+m[2]+'" target="_blank" rel="noopener"><b>'+m[0]+'</b><span>'+m[1]+'</span></a>'}).join("");
+var LOCAL=[
+{n:"Squaxin Park",a:"forest",k:"outdoors",tag:"City park",where:"2600 East Bay Dr NE, Olympia",d:"Formerly Priest Point Park. A 314-acre city park on Budd Inlet.",f:["One mile of saltwater shoreline","More than 4 miles of trails, including the Ellis Cove Trail","Playground, picnic shelters and a rose garden"],q:"Squaxin Park, 2600 East Bay Dr NE, Olympia, WA",src:[["Experience Olympia","https://www.experienceolympia.com/directory/squaxin-park-free/"],["WTA","https://www.wta.org/go-hiking/hikes/priest-point-park"]]},
+{n:"Yashiro Japanese Garden",a:"forest",k:"outdoors",tag:"City garden",where:"1010 Plum St SE, Olympia",d:"A small garden just south of City Hall, honoring Olympia's sister city in Japan.",f:["Free admission, dawn to dusk","Stone lanterns, a pagoda, a reflecting pool and a waterfall","Dedicated May 6, 1990"],q:"Yashiro Japanese Garden, 1010 Plum St SE, Olympia, WA",src:[["City of Olympia brochure","https://cms7files.revize.com/olympia/Document_center/Services/Parks%20&%20Recreation/Parks%20&%20Trails/Yashiro%20brochure.pdf"],["Experience Olympia","https://www.experienceolympia.com/directory/yashiro-japanese-garden/"]]},
+{n:"Capitol Lake and Heritage Park",a:"lake",k:"water",tag:"State park land",where:"Downtown Olympia",d:"Walking paths and lawns around Capitol Lake, next to the Capitol campus.",f:["Part of the Capitol campus parks listed by the state","Sylvester Park and Percival Landing are a short walk away"],q:"Heritage Park, Olympia, WA",src:[["WA Dept of Enterprise Services","https://capitol.wa.gov/discover/parks-gardens"]]},
+{n:"Tumwater Falls Park",a:"forest",k:"outdoors",tag:"City park",where:"110 Deschutes Way SW, Tumwater",d:"A 15-acre park along the Deschutes River, on land the Olympia Brewing Company donated.",f:["Multi-tiered falls, about 82 feet in total height","Short walking paths and a replica of the old brewery label bridge","Tumwater Craft District is just above the park"],q:"Tumwater Falls Park, 110 Deschutes Way SW, Tumwater, WA",src:[["Scenic Washington","https://scenicwa.com/poi/tumwater-falls"],["Mountaineers","https://mountaineers.org/blog/did-you-know-tumwater-falls-park"]]},
+{n:"Woodland Creek Community Park",a:"lake",k:"water",tag:"Lacey park",where:"6729 Pacific Ave SE, Lacey",d:"A 72-acre park with a pond, natural trails and paved walkways.",f:["14-hole disc golf course, driving range and putting green","Covered picnic shelters with barbecue grills","No swimming or boating on Longs Pond"],q:"Woodland Creek Community Park, 6729 Pacific Ave SE, Lacey, WA",src:[["Lacey Parks","https://laceyparks.org/parks_trails/woodland-creek-community-park/"]]},
+{n:"Rainier Vista Community Park",a:"forest",k:"outdoors",tag:"Lacey park",where:"5475 45th Ave SE, Lacey",d:"A 46-acre park in southeast Lacey, open 7 am to dark.",f:["Soccer fields and play areas","Home of the Lacey fireworks show each July"],q:"Rainier Vista Community Park, 5475 45th Ave SE, Lacey, WA",src:[["City of Lacey","https://laceyparks.org/parks_trails/rainier-vista-community-park/"]]},
+{n:"Huntamer Park",a:"forest",k:"outdoors",tag:"Lacey park",where:"618 Woodland Square Loop SE, Lacey",d:"A small downtown Lacey park with an outdoor stage for summer concerts.",f:["1.5 acres, open 7 am to dark","Picnic tables and children's climbing rocks"],q:"Huntamer Park, 618 Woodland Square Loop SE, Lacey, WA",src:[["Lacey Parks","https://laceyparks.org/parks_trails/huntamer-park/"]]},
+{n:"Wanschers Community Park",a:"lake",k:"water",tag:"Lacey park",where:"2606 Hicks Lake Rd SE, Lacey",d:"A 16-acre park on the shore of Hicks Lake.",f:["Grassy picnic areas and bank fishing","Walking trails with views of Mount Rainier"],q:"Wanschers Community Park, 2606 Hicks Lake Rd SE, Lacey, WA",src:[["GoNorthwest","https://gonorthwest.com/Washington/Puget/Lacey/activities.htm"]]}
+];
+document.getElementById("localGrid").innerHTML=LOCAL.map(xcard).join("");
+var NAT=[{n:"Olympic National Park",a:"forest",k:"outdoors",tag:"National park",where:"Staircase entrance",d:"The Staircase area in the park's southeast corner is the closest entrance to Olympia.",f:["About 1 hour from Olympia to Staircase","Whole-park driving is much longer: about 114 miles and 3 hours to the Port Angeles side","Shady Lane trail is flat and under a mile to Lake Cushman"],q:"Staircase, Olympic National Park, WA",src:[["NPS Staircase","https://www.nps.gov/olym/planyourvisit/visiting-staircase.htm"],["Wanderlog","https://www.wanderlog.com/drive/between/58469/59025/olympia-to-olympic-national-park-drive"]]},
+{n:"Mount Rainier National Park",a:"forest",k:"outdoors",tag:"National park",where:"Nisqually entrance, Ashford",d:"The Nisqually entrance on the southwest side is the only one open to vehicles all year.",f:["About 72 miles and 1.5 hours from Olympia to the Nisqually entrance","Longmire and Paradise are reached from this entrance","Entrance fee applies, check NPS for current passes"],q:"Nisqually Entrance, Mount Rainier National Park, Ashford, WA",src:[["NPS directions","https://www.nps.gov/mora/planyourvisit/directions.htm"],["NPS Nisqually entrance","https://www.nps.gov/places/nisqually-entrance.htm"]]}];
+document.getElementById("natGrid").innerHTML=NAT.map(xcard).join("");
+var NEAR=[
+{n:"Lake Cushman",a:"lake",k:"water",tag:"Day trip",where:"Off WA-119 near Hoodsport",d:"State park and lake on the way to Staircase, with swimming and boating.",f:["Staircase Rapids trail is a 4-mile round trip"],q:"Lake Cushman State Park, Hoodsport, WA",src:[["Scenic drives","https://www.myscenicdrives.com/drives/washington/olympic-peninsula-loop"]]},
+{n:"Black Lake",a:"lake",k:"water",tag:"About 4 miles",where:"Southwest of Olympia",d:"A 574-acre lake with a public boat launch and a swim beach at Kenneydell Park.",f:["Kenneydell Park, 6745 SW Fairview Rd: 40 acres, 1,000 feet of beach","Open 9 am to dusk, with restrooms and barbecues","Algae advisories can follow summer blooms"],q:"Kenneydell Park, 6745 SW Fairview Rd, Olympia, WA",src:[["WDFW","https://wdfw.wa.gov/fishing/locations/lowland-lakes/black-lake-thurston"],["Thurston County","https://www.thurstoncountywa.gov/departments/public-works/parksandtrails/kenneydell-park"]]},
+{n:"Boston Harbor Marina",a:"marina",k:"water",tag:"About 7 miles",where:"North of Olympia",d:"Public marina on Puget Sound, in operation since the 1920s.",f:["Fuel, moorage and a launch"],q:"Boston Harbor Marina, Olympia, WA",src:[["Boston Harbor Marina","https://www.bostonharbormarina.com/"]]}
+];
+document.getElementById("nearGrid").innerHTML=NEAR.map(xcard).join("");
+(function(){
+var seen={},list=[];
+function add(a){if(a&&!seen[a[1]]){seen[a[1]]=1;list.push(a)}}
+I.forEach(function(it){add(it.src);add(it.src2)});
+BOAT.forEach(function(r){add(r[3])});
+add(["Nisqually refuge trails","https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails"]);
+add(["Budd Inlet tide charts","https://www.usharbors.com/harbor/washington/olympia-budd-inlet-wa/"]);
+add(["Experience Olympia visitor guide","https://issuu.com/visit_olympia/docs/2024_guidebook_-_digital"]);
+add(["PlanetWare, Olympia attractions","https://www.planetware.com/olympia-tourism-vacations-us-wa-ol.htm"]);
+TRAILS.concat(WEST,EAT,NEAR,LOCAL,NAT).forEach(function(o){o.src.forEach(add)});GRO.concat(SHOP).forEach(function(o){add(o.src)});CM.forEach(function(c){c.src.forEach(add)});
+document.getElementById("srcList").innerHTML=list.map(function(a){
+var host=a[1].replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
+return '<li><a href="'+a[1]+'" target="_blank" rel="noopener">'+esc(a[0])+'</a> ('+esc(host)+')</li>';
+}).join("");
+})();
+render();updateList();buildDay();showPin(curPin);
+</script>
+</body>
+</html>
