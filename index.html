@@ -48,6 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.p
       <a href="#trails">Trails</a>
       <a href="#groceries">Groceries</a>
       <a href="#commute">Commute</a>
+      <a href="#kitsap">Kitsap</a>
       <a href="#shopping">Shopping</a>
       <a href="#eat">Downtown</a>
       <a href="#localparks">Local parks</a>
@@ -217,6 +218,70 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.p
       <div class="peakcard"><b>I-5 at rush hour</b><p>WSDOT measured the 28-mile Tacoma to Olympia trip at about 50 minutes on average in the evening peak, against about 28 minutes at the posted speed. Olympia to Tacoma in the morning peak averaged about 33 minutes.</p><a href="https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm" target="_blank" rel="noopener">WSDOT commute times</a></div>
       <div class="peakcard"><b>Train from Lacey</b><p>The Olympia-Lacey Amtrak station connects the area with Seattle, Portland and Vancouver, WA on the Cascades route, with service roughly every four hours.</p><a href="https://www.amtrak.com/stations/OLW" target="_blank" rel="noopener">Amtrak station page</a> · <a href="https://www.rome2rio.com/s/Olympia/Portland" target="_blank" rel="noopener">Rome2rio schedule estimates</a></div>
     </div>
+  </div>
+</section>
+
+<style>
+.kmodel{background:#0b1418;color:#fff;border-radius:28px;padding:30px;margin-top:6px}
+.kmodel h3{font:600 24px var(--display);margin:0 0 6px}
+.kmodel .note{color:#a1a1a6;font-size:15px;margin:0 0 18px}
+.kmodel .row{justify-content:flex-start}
+.kmodel .chip{background:#151d22;color:#e8e8ed;border-color:#2a343a}
+.kmodel .chip:hover{border-color:#6e8590}
+.kmodel .chip[aria-pressed="true"]{background:#fff;color:#050b0f;border-color:#fff}
+.kctl{display:grid;gap:12px;margin-bottom:18px}
+.kctl .lab{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#7e929c;margin-bottom:6px}
+.krange{width:100%;accent-color:#ff5a36}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kbig{background:#151d22;border-radius:22px;padding:22px}
+.kgrid>*{min-width:0}
+.kbig .nums{margin-bottom:10px;gap:28px;flex-wrap:wrap}
+.kbig .nums b{font-size:clamp(40px,5vw,64px)}
+.kseg{width:100%;border-collapse:collapse;font-size:14.5px;color:#c7c7cc;margin-top:6px}
+.kseg{table-layout:fixed;min-width:0;max-width:100%}.kseg td:first-child{padding-right:8px}.kseg td:last-child{width:34%}
+.kseg td{padding:6px 0;border-top:1px solid #2a343a}
+.kseg td:last-child{text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+.ktoll{background:#151d22;border-radius:22px;padding:22px;margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center}
+.ktoll b.n{font:200 clamp(44px,6vw,72px)/1 var(--display);letter-spacing:-.03em;color:#ffd166}
+.ktoll p{margin:0;color:#c7c7cc;font-size:15px}
+.ktoll a{color:#7fd8ff;font-size:14px}
+.kchart{background:#151d22;border-radius:22px;padding:18px 18px 8px}
+.kchart svg{width:100%;height:auto;display:block}
+.kleg{display:flex;gap:18px;font-size:13px;color:#a1a1a6;margin:0 4px 10px;flex-wrap:wrap}
+.kleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kassume{font-size:13.5px;color:#8a9aa2;margin:16px 4px 0}
+.kassume a{color:#7fd8ff}
+.kpeaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.kpeaks div{background:#151d22;border-radius:18px;padding:14px 16px;color:#a1a1a6;font-size:13.5px}
+.kpeaks b{display:block;font:300 34px/1.1 var(--display);color:#fff;margin:4px 0}
+@media (max-width:860px){.kgrid{grid-template-columns:1fr}.ktoll{grid-template-columns:1fr}.kmodel{padding:20px}}
+</style>
+<section class="sec" id="kitsap" style="background:#fff">
+  <div class="wrap">
+    <h2 class="big">Bremerton and <b>Port Orchard.</b></h2>
+    <p class="sub">Two waterfront towns across Sinclair Inlet, and what the drive to Auburn looks like at rush hour.</p>
+    <div class="kmodel">
+      <h3>Commute to Auburn, by time of day</h3>
+      <p class="note">An estimate, not a live reading. Pick a starting town, a direction and a departure time. The model starts from typical drive times and adds rush-hour delay on each road.</p>
+      <div class="kctl">
+        <div><div class="lab">Starting town</div><div class="row" id="kOrig"></div></div>
+        <div><div class="lab">Trip</div><div class="row" id="kDir"></div></div>
+        <div><div class="lab">Day</div><div class="row" id="kDay"></div></div>
+        <div><div class="lab">Leave at <b id="kTimeLab" style="color:#fff;font-size:15px"></b></div><input class="krange" id="kTime" type="range" aria-label="Departure time"></div>
+      </div>
+      <div class="kgrid">
+        <div class="kbig"><div class="nums"><div><b id="kMin">0</b><span>minutes</span></div><div><b id="kExtra">0</b><span>minutes over a clear road</span></div></div><table class="kseg" id="kSeg"></table></div>
+        <div class="kchart"><div class="kleg"><span><i style="background:#4fd1c5"></i>Port Orchard</span><span><i style="background:#ff5a36"></i>Bremerton</span></div><svg id="kSvg" viewBox="0 0 560 250" role="img" aria-label="Estimated drive minutes by departure time"></svg></div>
+      </div>
+      <div class="kpeaks" id="kPeaks"></div>
+      <div class="ktoll">
+        <b class="n" id="kTollN">$4.50</b>
+        <div><p id="kTollT"></p><p style="margin-top:6px"><a href="https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/" target="_blank" rel="noopener">Tacoma Narrows toll rates, WSTC</a> &middot; <a href="https://www.wsdot.wa.gov/Tolling/TNBTolling/default.htm" target="_blank" rel="noopener">WSDOT tolling</a></p></div>
+      </div>
+      <p class="kassume" id="kAssume"></p>
+    </div>
+    <h3 class="sub2">Things to do in <b>both towns.</b></h3>
+    <div class="grid" id="kitGrid"></div>
   </div>
 </section>
 
@@ -850,6 +915,78 @@ var NEAR=[
 ];
 document.getElementById("nearGrid").innerHTML=NEAR.map(xcard).join("");
 
+/* Kitsap commute model */
+var KIT=[
+{n:"Bremerton Boardwalk",a:"boardwalk",k:"water",tag:"Waterfront",where:"Downtown Bremerton",d:"A promenade along the shoreline north of the ferry terminal, with views of the harbor and Puget Sound.",f:["Next to the Washington State Ferries terminal","Walk to the Navy museum and the USS Turner Joy"],q:"Bremerton Boardwalk, Bremerton, WA",src:[["AAA TripCanvas","https://aaa.com/tripcanvas/article/USA158644/bremerton"]]},
+{n:"USS Turner Joy",a:"museum",k:"culture",tag:"Museum ship",where:"300 Washington Beach Ave, Bremerton",d:"A retired Navy destroyer you can walk through, docked off the boardwalk.",f:["Self-guided tour of the ship","Served in the Vietnam era"],q:"USS Turner Joy, 300 Washington Beach Ave, Bremerton, WA",src:[["USS Turner Joy","https://ussturnerjoy.org/"],["State of WA Tourism","https://stateofwatourism.com/travel-guide-things-to-do-in-bremerton/"]]},
+{n:"Puget Sound Navy Museum",a:"museum",k:"culture",tag:"Museum",where:"Near the shipyard gate, Bremerton",d:"An official Navy museum in an 1890s shipyard building, with exhibits on submarines, torpedo technology and life on an aircraft carrier.",f:["Free admission, check current hours","Street parking only nearby"],q:"Puget Sound Navy Museum, Bremerton, WA",src:[["Fodor's","https://cdn.fodors.com/world/north-america/usa/washington/washington-cascade-mountains-and-valleys/places/bremerton/things-to-do/sights"]]},
+{n:"Foot ferry across Sinclair Inlet",a:"marina",k:"water",tag:"Passenger ferry",where:"Bremerton to Port Orchard",d:"A short passenger-only crossing that links the two towns, about 10 to 12 minutes each way.",f:["Run by Kitsap Transit","Lands at the Port Orchard waterfront"],q:"Port Orchard Marina, Port Orchard, WA",src:[["State of WA Tourism","https://stateofwatourism.com/travel-guide-things-to-do-in-bremerton/"],["Visit Kitsap","https://visitkitsap.com/location/port-orchard/"]]},
+{n:"Ferry to Seattle",a:"sail",k:"water",tag:"Day trip",where:"Bremerton terminal",d:"Bremerton is about an hour by ferry from downtown Seattle, a car-free way into the city.",f:["Washington State Ferries"],q:"Bremerton Ferry Terminal, Bremerton, WA",src:[["Wikivoyage","https://en.wikivoyage.org/wiki/Bremerton"],["AAA TripCanvas","https://aaa.com/tripcanvas/article/USA158644/bremerton"]]},
+{n:"Port Orchard waterfront and Bay Street",a:"boardwalk",k:"culture",tag:"Downtown",where:"Port Orchard",d:"Bay Street runs a block from the waterfront park, marina and foot ferry, lined with antique and gift shops, cafes and pubs.",f:["Waterfront Park at 901 Bay St has a boardwalk and gazebo","Concerts on the Bay on Thursday evenings, May to September"],q:"Waterfront Park, 901 Bay St, Port Orchard, WA",src:[["Visit Kitsap","https://VisitKitsap.com/port-orchard"],["Wikivoyage","https://en.wikivoyage.org/wiki/Port_Orchard"]]},
+{n:"Port Orchard Farmers Market",a:"market",k:"food",tag:"Saturday market",where:"Port Orchard waterfront",d:"The oldest farmers market on the Kitsap Peninsula, with local farms and vendors by the water.",f:["Saturdays, April to October","Next to the waterfront park"],q:"Port Orchard Farmers Market, Port Orchard, WA",src:[["Scenic Washington","https://scenicwa.com/story/soak-in-the-local-vibes-along-port-orchards-charming-waterfront"],["City of Port Orchard","https://portorchardwa.gov/visitors"]]},
+{n:"Port Orchard Marina",a:"marina",k:"water",tag:"Boating",where:"Downtown Port Orchard",d:"Guest moorage with a fuel dock, within walking distance of the shops and waterfront park.",f:["Guest moorage","On-site fuel dock"],q:"Port Orchard Marina, Port Orchard, WA",src:[["Visit Kitsap","https://visitkitsap.com/outdoor-recreation/port-orchard-marina/"]]}
+];
+document.getElementById("kitGrid").innerHTML=KIT.map(xcard).join("");
+var KM={
+ po:{n:"Port Orchard",mi:39,seg:{sr16:27,i5:10,sr18:4,loc:13},col:"#4fd1c5"},
+ br:{n:"Bremerton",mi:45.6,seg:{sr16:33,i5:10,sr18:4,loc:17},col:"#ff5a36"}
+};
+var KSEGN={sr16:"SR 16 (Kitsap to Tacoma)",i5:"I-5 (Tacoma to Federal Way)",sr18:"SR 18 to Auburn",loc:"Local streets and ramps"};
+var KDIR={am:{t0:5,t1:10,tc:7.75,w:1.1,mx:{sr16:1.5,i5:1.4,sr18:1.15,loc:1.1}},
+          pm:{t0:14,t1:20,tc:16.9,w:1.5,mx:{sr16:1.5,i5:1.96,sr18:1.4,loc:1.1}}};
+var kS={o:"po",d:"am",day:"typ",t:7.75};
+function kShape(t,D){var z=(t-D.tc)/D.w;return Math.exp(-z*z)}
+function kCalc(o,dir,t,bad){
+ var D=KDIR[dir],M=KM[o],sh=kShape(t,D),tot=0,free=0,rows=[],k;
+ for(k in M.seg){var base=M.seg[k],dl=base*(D.mx[k]-1)*sh*(bad?2:1);free+=base;tot+=base+dl;rows.push([k,base+dl,dl])}
+ return{tot:tot,free:free,rows:rows};
+}
+function kFmt(t){var h=Math.floor(t+1e-6),m=Math.round((t-h)*60);if(m===60){h++;m=0}var ap=h>=12?"PM":"AM",hh=h%12===0?12:h%12;return hh+":"+(m<10?"0":"")+m+" "+ap}
+function kChips(id,items,key){
+ var el=document.getElementById(id);
+ items.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=it[1];b.setAttribute("data-v",it[0]);
+  b.addEventListener("click",function(){kS[key]=it[0];if(key==="d"){kS.t=KDIR[kS.d].tc}kDraw()});el.appendChild(b)});
+}
+kChips("kOrig",[["po","Port Orchard"],["br","Bremerton"]],"o");
+kChips("kDir",[["am","To Auburn, morning"],["pm","Home from Auburn, evening"]],"d");
+kChips("kDay",[["typ","Typical day"],["bad","Bad day (1 in 20)"]],"day");
+document.getElementById("kTime").addEventListener("input",function(e){kS.t=+e.target.value;kDraw()});
+function kDraw(){
+ var D=KDIR[kS.d],bad=kS.day==="bad",sl=document.getElementById("kTime");
+ sl.min=D.t0;sl.max=D.t1;sl.step=0.25;
+ if(kS.t<D.t0)kS.t=D.t0;if(kS.t>D.t1)kS.t=D.t1;sl.value=kS.t;
+ [["kOrig","o"],["kDir","d"],["kDay","day"]].forEach(function(p){[].forEach.call(document.getElementById(p[0]).children,function(c){c.setAttribute("aria-pressed",c.getAttribute("data-v")===kS[p[1]]?"true":"false")})});
+ document.getElementById("kTimeLab").textContent=kFmt(kS.t);
+ var r=kCalc(kS.o,kS.d,kS.t,bad);
+ document.getElementById("kMin").textContent=Math.round(r.tot);
+ document.getElementById("kExtra").textContent=Math.round(r.tot-r.free);
+ document.getElementById("kSeg").innerHTML=r.rows.map(function(x){return "<tr><td>"+KSEGN[x[0]]+"</td><td>"+Math.round(x[1])+" min"+(x[2]>0.5?" (+"+Math.round(x[2])+")":"")+"</td></tr>"}).join("")+"<tr><td>Clear-road total, "+KM[kS.o].mi+" miles</td><td>"+Math.round(r.free)+" min</td></tr>";
+ var W=560,H=250,L=40,R=10,T=10,B=30,pts={},ymax=0,ymin=1e9,t,o,i;
+ var N=Math.round((D.t1-D.t0)/0.25);
+ for(o in KM){pts[o]=[];for(i=0;i<=N;i++){t=D.t0+i*0.25;var v=kCalc(o,kS.d,t,bad).tot;pts[o].push([t,v]);if(v>ymax)ymax=v}}
+ ymin=Math.floor((KM.po.seg.sr16+KM.po.seg.i5+KM.po.seg.sr18+KM.po.seg.loc-4)/10)*10;
+ ymax=Math.ceil((ymax+4)/10)*10;
+ function X(t){return L+(t-D.t0)/(D.t1-D.t0)*(W-L-R)}
+ function Y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B)}
+ var g="";
+ for(var yv=ymin;yv<=ymax;yv+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="#2a343a"/><text x="'+(L-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end" fill="#8a9aa2" font-size="11">'+yv+'</text>'}
+ for(var h=Math.ceil(D.t0);h<=D.t1;h++){g+='<text x="'+X(h)+'" y="'+(H-10)+'" text-anchor="'+(h===D.t1?"end":"middle")+'" fill="#8a9aa2" font-size="11">'+kFmt(h).replace(":00","")+'</text>'}
+ for(o in KM){g+='<polyline fill="none" stroke="'+KM[o].col+'" stroke-width="3" stroke-linejoin="round" points="'+pts[o].map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" ")+'"/>'}
+ g+='<line x1="'+X(kS.t)+'" x2="'+X(kS.t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#fff" stroke-dasharray="4 4" opacity=".7"/>';
+ for(o in KM){var vv=kCalc(o,kS.d,kS.t,bad).tot;g+='<circle cx="'+X(kS.t)+'" cy="'+Y(vv)+'" r="5" fill="'+KM[o].col+'" stroke="#fff" stroke-width="2"/>'}
+ document.getElementById("kSvg").innerHTML=g;
+ var pk="";
+ ["am","pm"].forEach(function(dir){["po","br"].forEach(function(o){
+  var DD=KDIR[dir],mx=0,mt=0;for(var j=0;j<=Math.round((DD.t1-DD.t0)/0.25);j++){var tt=DD.t0+j*0.25,vq=kCalc(o,dir,tt,bad).tot;if(vq>mx){mx=vq;mt=tt}}
+  pk+='<div>'+KM[o].n+', '+(dir==="am"?"to Auburn":"home")+'<b>'+Math.round(mx)+' min</b>worst at about '+kFmt(mt)+'</div>'});});
+ document.getElementById("kPeaks").innerHTML=pk;
+ var to=kS.d==="am";
+ document.getElementById("kTollN").textContent=to?"$4.50":"$0";
+ document.getElementById("kTollT").textContent=to?"Tacoma Narrows Bridge toll on this trip, two-axle vehicle with a Good To Go! pass. Pay By Plate is $4.75 and Pay By Mail is $6.50. The toll is the same at every hour.":"No toll on the drive home. The Tacoma Narrows toll is only collected on trips headed to Tacoma, so a round trip costs $4.50 with a Good To Go! pass, paid on the way to Auburn.";
+}
+document.getElementById("kAssume").innerHTML='How this is built: clear-road times come from <a href="https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa" target="_blank" rel="noopener">Bremerton to Auburn</a> (45.6 miles, about 1 hour 4 minutes via SR 16, I-5 and SR 18) and <a href="https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa" target="_blank" rel="noopener">Auburn to East Port Orchard</a> (39 miles, about 54 minutes). The rush-hour multipliers are my assumptions, not measurements. They follow WSDOT\'s SR 16 study, which uses 7:30 to 8:30 AM and 4:30 to 5:30 PM peaks and notes eastbound morning congestion (<a href="https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf" target="_blank" rel="noopener">WSDOT</a>). The I-5 numbers are scaled from WSDOT\'s 2024 Tacoma to Olympia commute, about 53 minutes in the evening against 27 at the speed limit (<a href="https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm" target="_blank" rel="noopener">WSDOT</a>). A bad day doubles the delay. Crashes, weather and the Gorst area on SR 3 can add more.';
+kDraw();
+
 (function(){
   var seen={},list=[];
   function add(a){if(a&&!seen[a[1]]){seen[a[1]]=1;list.push(a)}}
@@ -858,8 +995,9 @@ document.getElementById("nearGrid").innerHTML=NEAR.map(xcard).join("");
   add(["Nisqually refuge trails","https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails"]);
   add(["Budd Inlet tide charts","https://www.usharbors.com/harbor/washington/olympia-budd-inlet-wa/"]);
   add(["Experience Olympia visitor guide","https://issuu.com/visit_olympia/docs/2024_guidebook_-_digital"]);
+  add(["Tacoma Narrows Bridge tolls","https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/"]);add(["Bremerton to Auburn drive","https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa"]);add(["Auburn to Port Orchard drive","https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa"]);add(["WSDOT SR 16 congestion study","https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf"]);add(["WSDOT I-5 commute times","https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm"]);
   add(["PlanetWare, Olympia attractions","https://www.planetware.com/olympia-tourism-vacations-us-wa-ol.htm"]);
-  TRAILS.concat(WEST,EAT,NEAR,LOCAL,NAT).forEach(function(o){o.src.forEach(add)});GRO.concat(SHOP).forEach(function(o){add(o.src)});CM.forEach(function(c){c.src.forEach(add)});
+  TRAILS.concat(WEST,EAT,NEAR,LOCAL,NAT,KIT).forEach(function(o){o.src.forEach(add)});GRO.concat(SHOP).forEach(function(o){add(o.src)});CM.forEach(function(c){c.src.forEach(add)});
   document.getElementById("srcList").innerHTML=list.map(function(a){
     var host=a[1].replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
     return '<li><a href="'+a[1]+'" target="_blank" rel="noopener">'+esc(a[0])+'</a> ('+esc(host)+')</li>';
