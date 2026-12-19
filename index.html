@@ -48,6 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.p
       <a href="#trails">Trails</a>
       <a href="#groceries">Groceries</a>
       <a href="#commute">Commute</a>
+      <a href="#altroutes">Routes</a>
       <a href="#kitsap">Kitsap</a>
       <a href="#shopping">Shopping</a>
       <a href="#eat">Downtown</a>
@@ -218,6 +219,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.p
       <div class="peakcard"><b>I-5 at rush hour</b><p>WSDOT measured the 28-mile Tacoma to Olympia trip at about 50 minutes on average in the evening peak, against about 28 minutes at the posted speed. Olympia to Tacoma in the morning peak averaged about 33 minutes.</p><a href="https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm" target="_blank" rel="noopener">WSDOT commute times</a></div>
       <div class="peakcard"><b>Train from Lacey</b><p>The Olympia-Lacey Amtrak station connects the area with Seattle, Portland and Vancouver, WA on the Cascades route, with service roughly every four hours.</p><a href="https://www.amtrak.com/stations/OLW" target="_blank" rel="noopener">Amtrak station page</a> · <a href="https://www.rome2rio.com/s/Olympia/Portland" target="_blank" rel="noopener">Rome2rio schedule estimates</a></div>
     </div>
+  </div>
+</section>
+
+<style>
+.altt{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0;max-width:100%;font-size:14.5px;color:#c7c7cc}
+.altt th{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#7e929c;text-align:left;padding:6px 0}
+.altt td{padding:8px 6px 8px 0;border-top:1px solid #2a343a;vertical-align:top}
+.altt th:nth-child(2),.altt td:nth-child(2){width:18%}.altt th:nth-child(3),.altt td:nth-child(3){width:32%;color:#fff}
+</style>
+<section class="sec dk" id="altroutes" style="background:var(--black);color:#fff">
+  <div class="wrap">
+    <h2 class="big">Other ways to <b>Auburn.</b></h2>
+    <p class="sub">The three routes Google Maps offers from Lacey and from Olympia. Each one starts on I-5 north.</p>
+    <div class="peakrow">
+<div class="peakcard"><h3 style="font:600 22px var(--display);margin:0 0 4px">From Lacey</h3><p style="color:#a1a1a6;margin:0 0 12px;font-size:14.5px">Google Maps typical range, Tuesday, January 12, 2027</p><table class="altt"><tr><th>Route</th><th>Miles</th><th>Typical, 7:45 AM Tuesday</th></tr><tr><td>I-5 N, the usual route</td><td>38.1</td><td>45 min to 1 hr 10 min</td></tr><tr><td>I-5 N and WA-512 E</td><td>41.0</td><td>45 min to 1 hr 15 min</td></tr><tr><td>Old Pacific Hwy SE, then I-5 N</td><td>39.9</td><td>50 min to 1 hr 15 min</td></tr></table><p style="margin:12px 0 0;font-size:14px"><a href="https://www.google.com/maps/dir/Lacey,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener" style="color:#7fd8ff">Open these routes in Google Maps</a></p></div><div class="peakcard"><h3 style="font:600 22px var(--display);margin:0 0 4px">From Olympia</h3><p style="color:#a1a1a6;margin:0 0 12px;font-size:14.5px">Google Maps typical range, Tuesday, January 12, 2027</p><table class="altt"><tr><th>Route</th><th>Miles</th><th>Typical, 7:45 AM Tuesday</th></tr><tr><td>I-5 N, the usual route</td><td>41.3</td><td>50 min to 1 hr 10 min</td></tr><tr><td>I-5 N and WA-512 E</td><td>44.2</td><td>50 min to 1 hr 15 min</td></tr><tr><td>I-5 N and WA-18 E</td><td>42.5</td><td>50 min to 1 hr 15 min</td></tr></table><p style="margin:12px 0 0;font-size:14px"><a href="https://www.google.com/maps/dir/Olympia,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener" style="color:#7fd8ff">Open these routes in Google Maps</a></p></div>
+    </div>
+    <p style="color:#8a9aa2;font-size:13.5px;margin:16px 4px 0">The usual route is fastest in both cases. Google lists WA-512 and WA-18 as the backup choices, and they add 3 to 4 miles. Times are Google ranges, not promises. Sources: <a href="https://www.google.com/maps/dir/Lacey,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener" style="color:#7fd8ff">Google Maps, Lacey to Auburn</a>, <a href="https://www.google.com/maps/dir/Olympia,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener" style="color:#7fd8ff">Google Maps, Olympia to Auburn</a>.</p>
   </div>
 </section>
 
@@ -999,7 +1017,7 @@ kDraw();
   add(["Nisqually refuge trails","https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails"]);
   add(["Budd Inlet tide charts","https://www.usharbors.com/harbor/washington/olympia-budd-inlet-wa/"]);
   add(["Experience Olympia visitor guide","https://issuu.com/visit_olympia/docs/2024_guidebook_-_digital"]);
-  add(["Google Maps, Port Orchard to Auburn","https://www.google.com/maps/dir/Port+Orchard,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Google Maps, Bremerton to Auburn","https://www.google.com/maps/dir/Bremerton,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Tacoma Narrows Bridge tolls","https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/"]);add(["Bremerton to Auburn drive","https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa"]);add(["Auburn to Port Orchard drive","https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa"]);add(["WSDOT SR 16 congestion study","https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf"]);add(["WSDOT I-5 commute times","https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm"]);
+  add(["Google Maps, Port Orchard to Auburn","https://www.google.com/maps/dir/Port+Orchard,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Google Maps, Bremerton to Auburn","https://www.google.com/maps/dir/Bremerton,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Google Maps, Lacey to Auburn","https://www.google.com/maps/dir/Lacey,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Google Maps, Olympia to Auburn","https://www.google.com/maps/dir/Olympia,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Tacoma Narrows Bridge tolls","https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/"]);add(["Bremerton to Auburn drive","https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa"]);add(["Auburn to Port Orchard drive","https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa"]);add(["WSDOT SR 16 congestion study","https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf"]);add(["WSDOT I-5 commute times","https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm"]);
   add(["PlanetWare, Olympia attractions","https://www.planetware.com/olympia-tourism-vacations-us-wa-ol.htm"]);
   TRAILS.concat(WEST,EAT,NEAR,LOCAL,NAT,KIT).forEach(function(o){o.src.forEach(add)});GRO.concat(SHOP).forEach(function(o){add(o.src)});CM.forEach(function(c){c.src.forEach(add)});
   document.getElementById("srcList").innerHTML=list.map(function(a){
