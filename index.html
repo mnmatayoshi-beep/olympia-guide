@@ -262,7 +262,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.p
     <p class="sub">Two waterfront towns across Sinclair Inlet, and what the drive to Auburn looks like at rush hour.</p>
     <div class="kmodel">
       <h3>Commute to Auburn, by time of day</h3>
-      <p class="note">An estimate, not a live reading. Pick a starting town, a direction and a departure time. The model starts from typical drive times and adds rush-hour delay on each road.</p>
+      <p class="note">An estimate, not a live reading. Pick a starting town, a direction and a departure time. The times are Google Maps typical drive times, shown as a range for each departure time.</p>
       <div class="kctl">
         <div><div class="lab">Starting town</div><div class="row" id="kOrig"></div></div>
         <div><div class="lab">Trip</div><div class="row" id="kDir"></div></div>
@@ -928,18 +928,20 @@ var KIT=[
 ];
 document.getElementById("kitGrid").innerHTML=KIT.map(xcard).join("");
 var KM={
- po:{n:"Port Orchard",mi:39,seg:{sr16:27,i5:10,sr18:4,loc:13},col:"#4fd1c5"},
- br:{n:"Bremerton",mi:45.6,seg:{sr16:33,i5:10,sr18:4,loc:17},col:"#ff5a36"}
+ po:{n:"Port Orchard",mi:39,free:54,col:"#4fd1c5",
+  am:[[6,45,65],[7.75,45,65],[9.5,45,60]],
+  pm:[[15,50,90],[17.5,50,80],[19,40,50]]},
+ br:{n:"Bremerton",mi:45.6,free:64,col:"#ff5a36",
+  am:[[6,50,75],[7.75,50,75],[9.5,50,65]],
+  pm:[[15,55,100],[17.5,55,85],[19,45,60]]}
 };
-var KSEGN={sr16:"SR 16 (Kitsap to Tacoma)",i5:"I-5 (Tacoma to Federal Way)",sr18:"SR 18 to Auburn",loc:"Local streets and ramps"};
-var KDIR={am:{t0:5,t1:10,tc:7.75,w:1.1,mx:{sr16:1.5,i5:1.4,sr18:1.15,loc:1.1}},
-          pm:{t0:14,t1:20,tc:16.9,w:1.5,mx:{sr16:1.5,i5:1.96,sr18:1.4,loc:1.1}}};
+var KDIR={am:{t0:6,t1:9.5,tc:7.75},pm:{t0:15,t1:19,tc:17.5}};
 var kS={o:"po",d:"am",day:"typ",t:7.75};
-function kShape(t,D){var z=(t-D.tc)/D.w;return Math.exp(-z*z)}
-function kCalc(o,dir,t,bad){
- var D=KDIR[dir],M=KM[o],sh=kShape(t,D),tot=0,free=0,rows=[],k;
- for(k in M.seg){var base=M.seg[k],dl=base*(D.mx[k]-1)*sh*(bad?2:1);free+=base;tot+=base+dl;rows.push([k,base+dl,dl])}
- return{tot:tot,free:free,rows:rows};
+function kLH(o,dir,t){
+ var P=KM[o][dir],i;
+ if(t<=P[0][0])return[P[0][1],P[0][2]];
+ for(i=1;i<P.length;i++){if(t<=P[i][0]){var f=(t-P[i-1][0])/(P[i][0]-P[i-1][0]);return[P[i-1][1]+f*(P[i][1]-P[i-1][1]),P[i-1][2]+f*(P[i][2]-P[i-1][2])]}}
+ var L=P[P.length-1];return[L[1],L[2]];
 }
 function kFmt(t){var h=Math.floor(t+1e-6),m=Math.round((t-h)*60);if(m===60){h++;m=0}var ap=h>=12?"PM":"AM",hh=h%12===0?12:h%12;return hh+":"+(m<10?"0":"")+m+" "+ap}
 function kChips(id,items,key){
@@ -949,42 +951,44 @@ function kChips(id,items,key){
 }
 kChips("kOrig",[["po","Port Orchard"],["br","Bremerton"]],"o");
 kChips("kDir",[["am","To Auburn, morning"],["pm","Home from Auburn, evening"]],"d");
-kChips("kDay",[["typ","Typical day"],["bad","Bad day (1 in 20)"]],"day");
+kChips("kDay",[["typ","Typical"],["bad","Slow day (top of range)"]],"day");
 document.getElementById("kTime").addEventListener("input",function(e){kS.t=+e.target.value;kDraw()});
+function kVal(o,dir,t,bad){var r=kLH(o,dir,t);return bad?r[1]:(r[0]+r[1])/2}
 function kDraw(){
  var D=KDIR[kS.d],bad=kS.day==="bad",sl=document.getElementById("kTime");
  sl.min=D.t0;sl.max=D.t1;sl.step=0.25;
  if(kS.t<D.t0)kS.t=D.t0;if(kS.t>D.t1)kS.t=D.t1;sl.value=kS.t;
  [["kOrig","o"],["kDir","d"],["kDay","day"]].forEach(function(p){[].forEach.call(document.getElementById(p[0]).children,function(c){c.setAttribute("aria-pressed",c.getAttribute("data-v")===kS[p[1]]?"true":"false")})});
  document.getElementById("kTimeLab").textContent=kFmt(kS.t);
- var r=kCalc(kS.o,kS.d,kS.t,bad);
- document.getElementById("kMin").textContent=Math.round(r.tot);
- document.getElementById("kExtra").textContent=Math.round(r.tot-r.free);
- document.getElementById("kSeg").innerHTML=r.rows.map(function(x){return "<tr><td>"+KSEGN[x[0]]+"</td><td>"+Math.round(x[1])+" min"+(x[2]>0.5?" (+"+Math.round(x[2])+")":"")+"</td></tr>"}).join("")+"<tr><td>Clear-road total, "+KM[kS.o].mi+" miles</td><td>"+Math.round(r.free)+" min</td></tr>";
- var W=560,H=250,L=40,R=10,T=10,B=30,pts={},ymax=0,ymin=1e9,t,o,i;
+ var lh=kLH(kS.o,kS.d,kS.t),v=kVal(kS.o,kS.d,kS.t,bad),fr=KM[kS.o].free;
+ document.getElementById("kMin").textContent=Math.round(v);
+ document.getElementById("kExtra").textContent=Math.max(0,Math.round(v-fr));
+ document.getElementById("kSeg").innerHTML="<tr><td>Google Maps typical range</td><td>"+Math.round(lh[0])+" to "+Math.round(lh[1])+" min</td></tr><tr><td>"+(bad?"Top of the range":"Middle of the range")+"</td><td>"+Math.round(v)+" min</td></tr><tr><td>Clear-road trip, "+KM[kS.o].mi+" miles</td><td>"+fr+" min</td></tr>";
+ var W=560,H=250,L=40,R=14,T=10,B=30,ymin=30,ymax=110,t,o,i;
  var N=Math.round((D.t1-D.t0)/0.25);
- for(o in KM){pts[o]=[];for(i=0;i<=N;i++){t=D.t0+i*0.25;var v=kCalc(o,kS.d,t,bad).tot;pts[o].push([t,v]);if(v>ymax)ymax=v}}
- ymin=Math.floor((KM.po.seg.sr16+KM.po.seg.i5+KM.po.seg.sr18+KM.po.seg.loc-4)/10)*10;
- ymax=Math.ceil((ymax+4)/10)*10;
  function X(t){return L+(t-D.t0)/(D.t1-D.t0)*(W-L-R)}
  function Y(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-B)}
  var g="";
- for(var yv=ymin;yv<=ymax;yv+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="#2a343a"/><text x="'+(L-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end" fill="#8a9aa2" font-size="11">'+yv+'</text>'}
- for(var h=Math.ceil(D.t0);h<=D.t1;h++){g+='<text x="'+X(h)+'" y="'+(H-10)+'" text-anchor="'+(h===D.t1?"end":"middle")+'" fill="#8a9aa2" font-size="11">'+kFmt(h).replace(":00","")+'</text>'}
- for(o in KM){g+='<polyline fill="none" stroke="'+KM[o].col+'" stroke-width="3" stroke-linejoin="round" points="'+pts[o].map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" ")+'"/>'}
+ for(var yv=ymin;yv<=ymax;yv+=20){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="#2a343a"/><text x="'+(L-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end" fill="#8a9aa2" font-size="11">'+yv+'</text>'}
+ for(var h=Math.ceil(D.t0);h<=D.t1;h++){g+='<text x="'+X(h)+'" y="'+(H-10)+'" text-anchor="middle" fill="#8a9aa2" font-size="11">'+kFmt(h).replace(":00","")+'</text>'}
+ for(o in KM){
+  var up=[],dn=[],mid=[];
+  for(i=0;i<=N;i++){t=D.t0+i*0.25;var r=kLH(o,kS.d,t);up.push(X(t).toFixed(1)+","+Y(r[1]).toFixed(1));dn.unshift(X(t).toFixed(1)+","+Y(r[0]).toFixed(1));mid.push(X(t).toFixed(1)+","+Y((r[0]+r[1])/2).toFixed(1))}
+  g+='<polygon points="'+up.concat(dn).join(" ")+'" fill="'+KM[o].col+'" opacity=".16"/><polyline fill="none" stroke="'+KM[o].col+'" stroke-width="3" stroke-linejoin="round" points="'+mid.join(" ")+'"/>';
+ }
  g+='<line x1="'+X(kS.t)+'" x2="'+X(kS.t)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#fff" stroke-dasharray="4 4" opacity=".7"/>';
- for(o in KM){var vv=kCalc(o,kS.d,kS.t,bad).tot;g+='<circle cx="'+X(kS.t)+'" cy="'+Y(vv)+'" r="5" fill="'+KM[o].col+'" stroke="#fff" stroke-width="2"/>'}
+ for(o in KM){g+='<circle cx="'+X(kS.t)+'" cy="'+Y(kVal(o,kS.d,kS.t,bad))+'" r="5" fill="'+KM[o].col+'" stroke="#fff" stroke-width="2"/>'}
  document.getElementById("kSvg").innerHTML=g;
  var pk="";
  ["am","pm"].forEach(function(dir){["po","br"].forEach(function(o){
-  var DD=KDIR[dir],mx=0,mt=0;for(var j=0;j<=Math.round((DD.t1-DD.t0)/0.25);j++){var tt=DD.t0+j*0.25,vq=kCalc(o,dir,tt,bad).tot;if(vq>mx){mx=vq;mt=tt}}
-  pk+='<div>'+KM[o].n+', '+(dir==="am"?"to Auburn":"home")+'<b>'+Math.round(mx)+' min</b>worst at about '+kFmt(mt)+'</div>'});});
+  var DD=KDIR[dir],r=kLH(o,dir,DD.tc);
+  pk+='<div>'+KM[o].n+', '+(dir==="am"?"to Auburn":"home")+'<b>'+Math.round(r[0])+' to '+Math.round(r[1])+' min</b>leaving at '+kFmt(DD.tc)+'</div>'});});
  document.getElementById("kPeaks").innerHTML=pk;
  var to=kS.d==="am";
  document.getElementById("kTollN").textContent=to?"$4.50":"$0";
  document.getElementById("kTollT").textContent=to?"Tacoma Narrows Bridge toll on this trip, two-axle vehicle with a Good To Go! pass. Pay By Plate is $4.75 and Pay By Mail is $6.50. The toll is the same at every hour.":"No toll on the drive home. The Tacoma Narrows toll is only collected on trips headed to Tacoma, so a round trip costs $4.50 with a Good To Go! pass, paid on the way to Auburn.";
 }
-document.getElementById("kAssume").innerHTML='How this is built: clear-road times come from <a href="https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa" target="_blank" rel="noopener">Bremerton to Auburn</a> (45.6 miles, about 1 hour 4 minutes via SR 16, I-5 and SR 18) and <a href="https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa" target="_blank" rel="noopener">Auburn to East Port Orchard</a> (39 miles, about 54 minutes). The rush-hour multipliers are my assumptions, not measurements. They follow WSDOT\'s SR 16 study, which uses 7:30 to 8:30 AM and 4:30 to 5:30 PM peaks and notes eastbound morning congestion (<a href="https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf" target="_blank" rel="noopener">WSDOT</a>). The I-5 numbers are scaled from WSDOT\'s 2024 Tacoma to Olympia commute, about 53 minutes in the evening against 27 at the speed limit (<a href="https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm" target="_blank" rel="noopener">WSDOT</a>). A bad day doubles the delay. Crashes, weather and the Gorst area on SR 3 can add more.';
+document.getElementById("kAssume").innerHTML='Where the numbers come from: the ranges are Google Maps\' typical drive times for Tuesday, January 12, 2027 departures, read in December 2026 for Port Orchard and Bremerton to and from Auburn at 6:00, 7:45 and 9:30 AM and 3:00, 5:30 and 7:00 PM (<a href="https://www.google.com/maps/dir/Port+Orchard,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener">open Port Orchard 7:45 AM in Google Maps</a>, <a href="https://www.google.com/maps/dir/Bremerton,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0" target="_blank" rel="noopener">Bremerton 7:45 AM</a>). Times between those readings are straight-line estimates. Google gives a range, not a promise: crashes, weather and the Gorst area on SR 3 can push a trip past the top. Clear-road times are from <a href="https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa" target="_blank" rel="noopener">Bremerton to Auburn</a> and <a href="https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa" target="_blank" rel="noopener">Auburn to East Port Orchard</a>. WSDOT\'s <a href="https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf" target="_blank" rel="noopener">SR 16 study</a> puts the peaks at 7:30 to 8:30 AM and 4:30 to 5:30 PM.';
 kDraw();
 
 (function(){
@@ -995,7 +999,7 @@ kDraw();
   add(["Nisqually refuge trails","https://www.fws.gov/refuge/billy-frank-jr-nisqually/visit-us/trails"]);
   add(["Budd Inlet tide charts","https://www.usharbors.com/harbor/washington/olympia-budd-inlet-wa/"]);
   add(["Experience Olympia visitor guide","https://issuu.com/visit_olympia/docs/2024_guidebook_-_digital"]);
-  add(["Tacoma Narrows Bridge tolls","https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/"]);add(["Bremerton to Auburn drive","https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa"]);add(["Auburn to Port Orchard drive","https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa"]);add(["WSDOT SR 16 congestion study","https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf"]);add(["WSDOT I-5 commute times","https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm"]);
+  add(["Google Maps, Port Orchard to Auburn","https://www.google.com/maps/dir/Port+Orchard,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Google Maps, Bremerton to Auburn","https://www.google.com/maps/dir/Bremerton,+WA/Auburn,+WA/data=!4m6!4m5!2m3!6e0!7e2!8j1799739900!3e0"]);add(["Tacoma Narrows Bridge tolls","https://wstc.wa.gov/programs/tolling/tacoma-narrows-bridge/"]);add(["Bremerton to Auburn drive","https://www.ustripplanner.com/trip/bremerton-wa-to-auburn-wa"]);add(["Auburn to Port Orchard drive","https://www.ustripplanner.com/trip/auburn-wa-to-east-port-orchard-wa"]);add(["WSDOT SR 16 congestion study","https://wsdot.wa.gov/sites/default/files/2021-03/SR-16-study-tacoma-narrows-bridge-SR-3-congestion.pdf"]);add(["WSDOT I-5 commute times","https://wsdot.wa.gov/about/data/multimodal-mobility-dashboard/dashboard/south-puget-sound/interstate5-sps/commute-time.htm"]);
   add(["PlanetWare, Olympia attractions","https://www.planetware.com/olympia-tourism-vacations-us-wa-ol.htm"]);
   TRAILS.concat(WEST,EAT,NEAR,LOCAL,NAT,KIT).forEach(function(o){o.src.forEach(add)});GRO.concat(SHOP).forEach(function(o){add(o.src)});CM.forEach(function(c){c.src.forEach(add)});
   document.getElementById("srcList").innerHTML=list.map(function(a){
